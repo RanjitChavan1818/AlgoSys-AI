@@ -1,0 +1,25 @@
+import {
+  BarChart3,
+  BookOpen,
+  Bot,
+  ClipboardCheck,
+  Code2,
+  LayoutDashboard,
+  Map,
+  Network,
+  ScanSearch,
+  User,
+} from "lucide-react";
+export const navItems = [
+  { to: "/", label: "Dashboard", icon: LayoutDashboard },
+  { to: "/learn", label: "Learn DSA", icon: BookOpen },
+  { to: "/visualizer", label: "Visualizer", icon: Network },
+  { to: "/practice", label: "Practice", icon: Code2 },
+  { to: "/assessments", label: "Assessments", icon: ClipboardCheck },
+  { to: "/ai-assistant", label: "AI Assistant", icon: Bot },
+  { to: "/ai-code-mentor", label: "AI Code Mentor", icon: ScanSearch },
+  { to: "/ai-quiz", label: "AI Quiz Generator", icon: ClipboardCheck },
+  { to: "/roadmap", label: "Learning Roadmap", icon: Map },
+  { to: "/progress", label: "My Progress", icon: BarChart3 },
+  { to: "/profile", label: "Profile", icon: User },
+] as const;

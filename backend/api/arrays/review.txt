@@ -1,0 +1,72 @@
+1.1|What does zero-based index 2 select?|Third slot|Second slot|Final slot in every array|Two positions precede index two.
+1.2|What must be constant for base + i × width to work?|Slot width|Stored values|Number of accesses|A predictable stride allows direct address arithmetic.
+1.3|What is a Python list slot in CPython typically storing?|An object reference|Only a four-byte integer|A complete copy of any nested list|Slots refer to objects that can live elsewhere.
+2.1|Size equals capacity before append. What might the implementation do?|Allocate more storage|Overwrite a live value|Automatically sort|Preserving all entries may require relocating to a larger buffer.
+2.2|How many scalar positions in a 2 by 3 by 4 tensor?|24|9|12|Multiply the independent dimensions.
+2.3|How should a jagged row be bounded?|Use that row’s length|Always use the first row|Use the row count as width|Different rows may contain different numbers of slots.
+3.1|Which operation preserves length?|Replacing one element|Appending an element|Deleting a slot|A write changes a value without changing the live range.
+3.2|Which insert shifts no live value with spare capacity?|Append at n|Insert before index 0 in a nonempty array|Insert before the final value|The suffix after n is empty.
+3.3|What is the last step after a left shift for deletion?|Reduce logical size|Keep the duplicated last value live|Increase capacity by one|One former live slot no longer belongs to the sequence.
+4.1|Which initialization works for the maximum of a nonempty all-negative list?|First item|Zero|Largest positive integer|A maximum must come from a real candidate.
+4.2|What is the second distinct minimum of [2,2,5,7]?|5|2|7|Drop repeated twos before selecting the next value.
+4.3|Does [1,1,2] satisfy nondecreasing order?|Yes|No|Only if reversed|Equality is permitted.
+5.1|What sentinel can distinguish a missing value from a match at index 0?|-1|0|First element|Valid indices are nonnegative.
+5.2|What should a closed search do when lo exceeds hi?|Report absence|Read a[lo]|Restart with the original range|There is no remaining candidate.
+5.3|If upper bound equals n, what does this mean?|No entry is greater than the key|Every entry is the key|The first entry exceeds the key|An end position can be returned without dereferencing it.
+6.1|Why avoid swapping equal keys?|To preserve relative order|To force descending order|To prevent all comparisons|Stability matters for records with another field.
+6.2|Which algorithm selects one minimum from each unsorted suffix?|Selection sort|Bubble sort|Binary search|The chosen minimum fills the leftmost gap.
+6.3|What does a.sort() return for an ordinary Python list?|None|A sorted copy|The previous length|The list itself changes.
+7.1|Which item stays fixed when reversing five elements?|Index 2|Index 1|Index 0|The middle position maps to itself.
+7.2|Right rotation by one of [1,2,3] gives what?|[3,1,2]|[2,3,1]|[3,2,1]|Move the last value to the front.
+7.3|Why prefer forward compaction to swapping with arbitrary zeros?|Preserves retained order|Always sorts values|Converts zeros into ones|Copy retained values in encounter order.
+8.1|Does a nonempty contiguous interval allow skipped interior indices?|No|Only repeated values|Only negative values|It includes every position between endpoints.
+8.2|How many subsets does a set of four distinct elements have including empty?|16|10|24|Each item independently belongs or does not belong.
+8.3|Why extend the sum by just the entering item?|The start is fixed|The input is sorted|All entries are positive|Adjacent ranges with the same start differ by one entry.
+9.1|What is the sum on [l,r) with a leading zero prefix?|P[r]−P[l]|P[r+1]−P[l]|P[l]+P[r]|The first l elements occur in both prefix totals.
+9.2|What happens to equilibrium when the pivot value changes alone?|It is unchanged at that pivot|It must disappear|It moves left|Neither strict side contains the pivot.
+9.3|Why reserve n+1 change slots?|To cancel an update ending at n−1|To store a median|To duplicate the first value|The stop event may fall just after the array.
+10.1|What if a pair sum exceeds its target in sorted order?|Move the right endpoint left|Increase the left value|Accept the pair|The right value is too large even for the smallest remaining partner.
+10.2|What does the write cursor denote after compaction?|Number of retained values|Number of duplicates only|Physical capacity|The valid prefix occupies indices below the cursor.
+10.3|What tie choice preserves left-before-right order in merging?|Take left first|Always take right first|Discard both|Equal keys must keep input order.
+11.1|Can a fixed-size sum use signed integers?|Yes|Only if the sum is positive|Only for sorted inputs|Subtracting and adding values does not depend on monotonicity.
+11.2|How many times can one item leave a forward-only window?|At most once|Exactly twice|Once per endpoint|The left cursor never moves backward.
+11.3|Removing a negative left value does what to the sum?|Increases it|Decreases it|Always leaves it unchanged|Subtracting a negative is addition.
+12.1|When is a fresh start strictly better than extending?|Previous ending sum is negative|Previous ending sum is positive|The array is sorted|Adding a negative carry damages the same new value.
+12.2|What is the best nonempty sum for a single value −8?|−8|0|8|There is exactly one valid segment.
+12.3|How can a restart retain the old global winner?|Keep separate candidate and winning indices|Overwrite both starts immediately|Discard the best sum|A new local segment is not automatically globally better.
+13.1|Why check the complement before inserting x?|To avoid using one index twice|To preserve sorted order|To prevent all collisions|The table must contain earlier positions only.
+13.2|What is the set intersection of [2,2,3] and [2,4]?|{2}|{2,2}|{2,3,4}|Set intersection ignores multiplicity.
+13.3|Why seed the prefix map with zero once?|To count ranges beginning at zero|To count empty ranges at every step|To force positive values|The empty prefix is a real earlier boundary.
+14.1|How many distinct cells lie on both diagonals combined in a 3 by 3 matrix?|5|6|3|Both diagonals include the center.
+14.2|What is the transpose shape of 2 rows by 5 columns?|5 by 2|2 by 5|5 by 5|Rows and columns exchange roles.
+14.3|At the top right, if the value is too large, what can be eliminated?|Its column|Its entire row|All smaller values|All entries below it in that column are at least as large.
+15.1|Which promise makes value v safely map to index v−1 for permutation placement?|Values are a permutation of 1 through n|Values are arbitrary floats|Every value is zero|A bijection guarantees unique valid destinations.
+15.2|What follows a fully descending order in cyclic next permutation?|The ascending order|An unchanged sequence|Only a swap of the first two|There is no larger ordering, so wrap to the smallest.
+15.3|How many cross inversions arise when a right value beats four remaining sorted left values strictly?|4|1|0|Every remaining left value exceeds that right value.
+16.1|What is the difference between finding and reading by index?|Finding may inspect many values|Reading requires sorting|They always cost the same|Reading starts with a known position.
+16.2|What goes wrong with increasing capacity by one at every append?|Repeated copying becomes quadratic|Values automatically disappear|Worst-case copying becomes constant|The total copy count grows as a triangular sum.
+16.3|What space matters when a problem caps working storage?|Auxiliary space|Input length alone|Number of comparisons|Count the extra live structures and call frames.
+3.2|How many shifts insert at index 2 into five live slots with spare capacity?|3|2|5|Move old indices two, three and four.
+8.2|How many index subsequences of a length-three sequence include the first position?|4|3|6|Fix the first bit and independently choose the other two.
+15.3|What quantity is needed before computing a single-sale profit?|Smallest earlier price|Largest later cost|Only the first quote|Subtract the cheapest legal purchase price seen before selling.
+15.3|Which walls bound water above a bar?|The smaller of the left and right maxima|The taller wall alone|Only the adjacent bars|Water escapes over the lower of the two enclosing walls.
+1.2 C|Cost of accessing one known packed-array index?|Θ(1)|Θ(n)|Θ(log n)|The offset is one multiplication and addition.
+2.1 C|Worst-case cost of a growing append that copies n elements?|Θ(n)|Θ(1)|Θ(n²)|Copy each live entry once.
+3.2 C|Cost of inserting at the front of n live elements with spare capacity?|Θ(n)|Θ(log n)|Θ(1)|Shift the whole live suffix once.
+3.3 C|Cost of removing a known index by swapping with last without shrinking?|Θ(1)|Θ(n)|Θ(n²)|One replacement and one size update suffice.
+4.2 C|Cost of tracking the two greatest distinct values in one scan?|Θ(n)|Θ(n log n)|Θ(n²)|Each candidate needs a bounded number of tests.
+5.2 C|Worst-case recursive binary search stack depth without tail elimination?|Θ(log n)|Θ(n)|Θ(1)|Every call roughly halves its search interval.
+6.1 C|Best-case comparisons for bubble sort with an early stop on sorted input?|Θ(n)|Θ(1)|Θ(n²)|A swap-free pass still checks all neighboring pairs.
+6.2 C|Selection sort comparisons across all suffixes?|Θ(n²)|Θ(n)|Θ(log n)|Sum n−1 through one.
+7.1 C|Auxiliary space of symmetric in-place reversal?|Θ(1)|Θ(n)|Θ(n²)|Only two indices and a temporary are needed.
+8.1 C|Total copied elements when every subarray is materialized?|Θ(n³)|Θ(n²)|Θ(n)|There are quadratically many ranges with linear average length.
+9.1 C|Time for n-item preprocessing and q static range sums?|Θ(n+q)|Θ(nq)|Θ(q log n)|Build once and subtract twice-indexed prefixes per query.
+9.3 C|Cost of recording one range addition in a prepared difference array?|Θ(1)|Θ(n)|Θ(log n)|Change exactly two boundaries.
+10.3 C|Cost of writing all n+m items to a new merged array?|Θ(n+m)|Θ(nm)|Θ(1)|Every item is emitted once.
+11.2 C|Cost of a forward-only expanding and shrinking window on n items?|Θ(n)|Θ(n²)|Θ(2ⁿ)|Two cursors together make at most 2n forward moves.
+12.3 C|Extra space of Kadane with saved endpoints but no copied result?|Θ(1)|Θ(n)|Θ(n²)|The number of tracked indices is fixed.
+13.1 C|Expected time for a complete frequency scan with typical hashing?|Θ(n)|Θ(log n)|Θ(n²)|Expected constant work per table update.
+14.2 C|Work to rotate an n by n matrix by visiting every slot?|Θ(n²)|Θ(n)|Θ(n³)|There are n² positions.
+14.3 C|Auxiliary storage for a full two-dimensional prefix table?|Θ(RC)|Θ(R+C)|Θ(1)|One cumulative entry per cell plus padding.
+15.1 C|Time for Dutch National Flag on n valid values?|Θ(n)|Θ(n log n)|Θ(n²)|Each step shrinks the unknown region.
+16.2 C|Amortized cost per append under doubling?|Θ(1)|Θ(n)|Θ(log n)|The geometric series of copied lengths totals O(n) over n appends.

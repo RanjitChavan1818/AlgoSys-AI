@@ -1,0 +1,21 @@
+# Practice judge
+
+The old Django simulate view selected a status from the request, defaulting to Wrong Answer, and returned a single fabricated example. It never called a compiler. The UI did not need to supply that field for a direct client to forge an acceptance. The old client-side comparison helpers were not in that API path. Learn DSA uses a separate stdin judge.
+
+The authenticated Practice run and submit endpoints now call api.practice. Four public examples and twelve private cases per task are supplied by api.practice_cases. The reference algorithms live only on the server. The normal run executes the samples. Supplying stdin runs one custom case with a server-computed answer. Only submit executes the combined suite. A JSON request must include language and code. Submit also requires a unique requestId UUID, reused on transport retries only. Submit rejects custom inputs and user-supplied verdicts. A failed case may end execution early on runtime or resource failures. No incomplete successful run can earn credit.
+
+## Local setup
+
+Install backend/requirements.txt in the backend virtual environment. Use a supported Node LTS on the Django host, then run npm ci --ignore-scripts in backend/judge. No database migration is required. Run python manage.py test api.test_practice from backend against an isolated test database. Keep the test module and private suites out of browser assets and retrieval indexes.
+
+- Python uses pydantic-monty in a bounded child interpreter with no filesystem mounts, network, environment or host APIs exposed. This is a subset of Python. Define solve(lines) and return a typed answer. Each input line is one string. Debug prints are separate. The budget is 48 MB with 1.5 seconds per feed and a six-second worker request timeout.
+- JavaScript uses QuickJS WebAssembly inside a dedicated Node process with a restricted environment. Source is evaluated only inside a new guest context per case. Return a value from solve(input) with the raw input string. No Node modules, promises or filesystem access are provided. The guest has 32 MiB and 700 ms per case, with a 20-second outer process timeout.
+- Java and C++ read stdin and write JSON to stdout. Use Main.java or a standard C++ main. These languages need a separate, trusted, self-hosted Judge0 CE service. Set PRACTICE_JUDGE_URL to that private base URL, optionally PRACTICE_JUDGE_TOKEN for X-Auth-Token, and verify PRACTICE_JAVA_ID and PRACTICE_CPP_ID against your installation (defaults 62 and 54). Do not use a public demo endpoint. Require synchronous submissions, fresh isolated jobs, no guest network, no application mounts or shared secrets, bounded process counts, disabled redirects and private transport. Limit guest CPU to 2 seconds, wall time to 4 seconds and memory to 256 MiB. Ensure the service supports payloads for the largest permitted input. Each case is submitted separately. Configure the HTTP worker timeout for the combined duration. Missing configuration or an invalid response returns unavailability. Verify with correct and incorrect submissions on this deployment before enabling student access.
+
+Only public diagnostics are returned. Time for local execution includes sandbox overhead. Peak memory is displayed only when supplied by the runner. Test suites verify outputs and resource bounds, not algorithmic style, e.g. whether sorting was in-place. A finite test suite does not establish asymptotic complexity.
+
+## Progress
+
+Activity rows with kind practice_judge are the private submission history and XP receipts. They store the exact source and public-only result. The user row is locked while checking idempotency and first acceptance. The first verified acceptance pays the existing catalog XP once. Legacy submission records remain unverified. Practice keys use a separate namespace from lesson and final task keys. Each problem maps to one primary module for adaptive metrics. No lesson completions are inferred. No new level thresholds are assumed. Never expose the Activity payload through a public serializer, AI retrieval or logs.
+
+Use authenticated request rate limits and worker concurrency limits at deployment. Production must disable Django debug responses. Keep the runner dependencies installed separately from browser packages.

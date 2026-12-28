@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.sqlite3*
+.env
+.secret
+/gmail.ini
+/.otp-key
+
+.env.*
+!.env.example
+
+/private-media/

@@ -1,0 +1,75 @@
+relations|Root depth?|0|1|−1|No edges lead up.
+relations|Height of a leaf?|0|1|2|Its longest descent is empty.
+relations|How many edges connect nine tree nodes?|8|9|10|Every nonroot has one parent.
+relations|Who shares a parent?|Siblings|All ancestors|All leaves|Child links share an origin.
+relations|What remains after removing a root with three children?|Three subtrees|One cycle|Two edges only|Each child roots a component.
+relations?|How do you compute depth with parents?|Count upward links until the root.
+relations?|Can degree exceed two?|Yes in a general tree. Binary nodes have at most two children.
+shapes|Which shape forbids single children?|Full|Complete only|Skewed|Each node has zero or two.
+shapes|Which fills the bottom left first?|Complete|Any full|Any balanced|No gap may precede a live slot.
+shapes|A perfect tree of height two has how many nodes?|7|4|6|Levels contain 1, 2 and 4.
+shapes|Which index is right child of index two?|6|4|5|Use twice the index plus two.
+shapes|Which index shares text prefixes?|Trie|Heap|AVL by integer|Each edge extends a prefix.
+shapes?|Can full be unbalanced?|Yes. Repeatedly expand just the leftmost leaf into two children.
+shapes?|Is a root with only a right child complete?|No. Its left slot is missing before a live slot.
+shapes?|Why use references for skew?|They avoid large runs of vacant positional slots.
+build|Maximum binary children?|2|3|Unlimited|There are two named links.
+build|What does null encode?|Absent child|Zero value|End of level|It preserves side information.
+build|Where does first-gap insertion look first?|Root left|Deepest right|Largest key|BFS checks left before right.
+build|What replaces a deleted general key here?|Last BFS value|Smallest value|Parent|Then detach the last node.
+build|How many children are consumed for a null token as parent?|0|1|2|Absent parents never join the queue.
+build?|Why avoid binary search in this tree?|Either subtree can contain the target.
+build?|What happens when deleting a singleton?|The root link becomes empty.
+metrics|Maximum nodes on level three?|8|3|7|Each level can double.
+metrics|How many internal nodes among ten nodes with four leaves?|6|4|5|Subtract leaves from size.
+metrics|Which traversal naturally computes height?|Postorder|Root only|Random|Children report before parents.
+metrics|What does inversion exchange?|Left and right|Root and minimum|Only leaves|Every node swaps child links.
+metrics|Height of an empty tree?|−1|0|1|This gives leaves height zero.
+metrics?|How does symmetry differ from equality?|Symmetry pairs opposite children instead of corresponding children.
+metrics?|Why combine balance and height?|Shared summaries avoid repeated scans in a chain.
+metrics?|Can equal sums prove identity?|No. Compare structure and corresponding values.
+dfs|Which order starts with the root?|Preorder|Postorder|Reverse level for deep trees|Visit before both children.
+dfs|Which order finishes with the root?|Postorder|Preorder|Level order on a chain|Both children finish first.
+dfs|Which structure simulates recursion?|Stack|Min heap|FIFO|The latest frame resumes first.
+dfs|What comes between inorder child traversals?|Root|Nothing|Final leaf only|Process left, root, right.
+dfs|Where does a Morris thread start?|Inorder predecessor|Root parent|Leftmost leaf always|Use the rightmost left descendant.
+dfs?|Why remove temporary threads?|Leaving one creates a cycle and corrupts later walks.
+dfs?|What is a postorder emit marker?|A deferred stack entry processed after both children.
+views|Which container visits by level?|Queue|Stack|Set only|FIFO keeps earlier depths first.
+views|Root column?|0|−1|1|Offsets are relative to zero.
+views|Which entry gives bottom view with BFS ties?|Last in column|First in column|Minimum value|Later arrivals overwrite earlier ones.
+views|Where is the postorder root?|Last|First always|Middle always|Both subtrees precede it.
+views|What distinguishes zigzag?|Alternate direction|Sorted siblings|Skipping levels|Reverse alternate groups.
+views?|Why require distinct keys for standard reconstruction?|One inorder position must identify each chosen root.
+views?|How do you avoid duplicate boundary leaves?|Exclude leaves from side walks and emit the singleton root once.
+views?|Why group reverse levels first?|Reversing all individual visits also reverses siblings.
+order|Which keys are allowed in a left subtree?|Strictly smaller|All equal|Larger|The bound applies to descendants.
+order|Duplicate insertion here?|Ignore|Always append left|Replace root|Keys form a set.
+order|Where is the minimum?|Leftmost|Deepest right|Root always|Each left step decreases the key.
+order|How to delete a one-child node?|Promote child|Drop child|Clear entire tree|Reconnect the only surviving branch.
+order|Worst height after sorted distinct inserts of n positive keys?|n−1|0|log n always|Each new maximum extends the chain.
+order?|How do you delete a two-child key?|Copy the right minimum then remove its original node.
+order?|What if there is no right subtree for successor?|Climb to the first ancestor entered from its left or report absence.
+queries|Which traversal gives increasing keys?|Inorder|Preorder|Level|All smaller keys come first.
+queries|Floor of 6 among 2,5,7?|5|7|2|Take the greatest eligible key.
+queries|Ceiling of an existing key?|Itself|Next larger|Minimum|Equality qualifies.
+queries|Which root balances sorted unique keys?|Midpoint|Always minimum|Always maximum|The two ranges have similar sizes.
+queries|Which bounds validate strict order?|Exclusive ancestor bounds|Parent equality|Depth only|Every earlier split constrains descendants.
+queries?|How to find kth largest?|Count right-root-left visits starting at one.
+queries?|Why stop at a BST split for LCA?|The keys separate or one equals the split, so neither child contains both.
+queries?|How to repair adjacent swapped keys?|One inorder drop identifies both endpoints.
+paths|Diameter of a singleton?|0|1|−1|No edge is needed.
+paths|Where may a root-to-leaf sum end?|Leaf|Any internal node|Null sibling|A real path must reach a leaf.
+paths|Best path for values −8 and −3?|−3|0|−11|A nonempty path may use one node.
+paths|Which links allow fire to move upward?|Parent|Sibling only|Heap priority|The original child links point down.
+paths|What indicates burn time with unit edges?|Maximum source distance|Minimum key|Node count always|Each BFS layer costs one minute.
+paths?|Why keep only one path arm upward?|Two child arms plus a parent would create a branch.
+paths?|When can extreme spines certify perfection?|Equal extreme heights suffice when completeness is already guaranteed.
+indexes|Which rotation repairs LL?|Right|Left|Left twice|Promote the left child.
+indexes|Which case needs a right child rotation before rotating root left?|RL|LL|RR|Unbend the inner branch first.
+indexes|Which heap key is smallest at root?|Min heap root|Max heap root always|Last leaf always|Parent priority is transitive.
+indexes|Bottom-up heap construction cost?|O(n)|O(n²)|O(1)|Most nodes have very short descents.
+indexes|Which index uses low bits for prefix sums?|Fenwick|Trie|AVL only|Each step strips the lowest set bit.
+indexes?|Why mark trie word endings?|A prefix can exist without being a stored word.
+indexes?|Why link B+ leaves?|A range scan continues across ordered pages after one descent.
+indexes?|Why can AVL deletion rebalance repeatedly?|A repaired subtree may shrink and unbalance another ancestor.

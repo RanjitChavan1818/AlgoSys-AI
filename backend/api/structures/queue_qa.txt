@@ -1,0 +1,45 @@
+fifo|Enqueue A then B. Who leaves first?|A|B|Both|The earliest pending item leaves.
+fifo|Which endpoint receives arrivals?|Rear|Front|Middle|New work waits behind older work.
+fifo|Which operation observes without removal?|Peek|Pop|Dequeue|Peek preserves size.
+fifo|Size after three arrivals and two departures?|1|2|3|Subtract successful removals.
+fifo|Which failure occurs on empty dequeue?|Underflow|Overflow|Collision|No live element exists.
+fifo?|Why keep a tail reference?|It avoids walking the chain for every append.
+fifo?|Can FIFO guarantee short waits?|No. Long jobs can occupy the server ahead of short ones.
+capacity|What is size for f=2 and w=5?|3|5|4|The write index is excluded.
+capacity|Which index is rear when w=4 and size positive?|3|4|0|The last write was one step earlier.
+capacity|When is a counted ring full?|n=C|f=0|n=0|All C slots are live.
+capacity|Which operation can compact a linear queue?|Move live items to index zero onward|Increase front|Clear rear|Relocation reclaims the prefix.
+capacity|What can trigger dynamic array latency?|Resizing|Peek|Size read|Copying live entries costs linear time.
+capacity?|How can a nonfull queue reject a write?|The linear write cursor has reached the physical end.
+capacity?|Why reserve fixed capacity?|It bounds storage and makes backpressure explicit.
+capacity?|What must an empty peek do?|Report absence without reading unused memory.
+ring|C=5, f=4, n=2. Next write?|1|0|2|Six modulo five is one.
+ring|After removing slot 3 in capacity four, next front?|0|4|2|Wrap to the first cell.
+ring|Which linked pointer changes on ordinary dequeue?|Head|Tail only|Neither|Advance to the successor.
+ring|When does linked insertion set both ends?|First node|Every node|Never|A singleton is both endpoints.
+ring|What resolves equal ring cursors?|Count|Stored value|Capacity alone|Full and empty can share positions.
+ring?|Why clear the final tail?|A dangling or stale endpoint could retain a removed node.
+ring?|How does a ring avoid compaction?|Modulo maps logical order back onto reusable physical slots.
+priority|What permits both-end removal?|Deque|Strict FIFO|Stack|Both endpoints are accessible.
+priority|What does input restriction limit?|Insertion|Deletion|Reading|Only one end receives new items.
+priority|Which key wins in a min heap?|Smallest|Largest|Latest|Every parent is at most its children.
+priority|Which Python type coordinates producer threads?|queue.Queue|tuple|heapq|It synchronizes blocking operations.
+priority|What does C++ priority_queue return by default for ints?|Largest|Smallest|Oldest|The default ordering builds a max heap.
+priority?|How do equal priorities stay FIFO?|Compare earlier arrival sequence first on ties.
+priority?|Why use two links for deque nodes?|Tail deletion needs the predecessor immediately.
+priority?|What follows root replacement?|Swap down with the higher priority child until order holds.
+windows|What expires at i=5 and k=3?|Index 2|Index 3|Index 5|Live indices begin at 3.
+windows|Where is a decreasing deque maximum?|Front|Rear always|Middle|The front is largest.
+windows|When should two stacks transfer?|Output empty|Every enqueue|Every peek|Moving early would hide older work.
+windows|Binary children of 10?|100 and 101|11 and 12|01 and 10|Append each bit.
+windows|Which counts identify unique candidates?|One|Zero|Two|Repeated characters cannot become unique again.
+windows?|Why retain indices instead of just values?|Indices distinguish duplicate lifetimes and allow expiry.
+windows?|What makes a costly stack push work?|Rotate all old entries behind the new front.
+service|Which structure implements ordinary BFS?|FIFO|LIFO|Sorted set|FIFO expands distance layers.
+service|How many sources start at zero in multi-source BFS?|All sources|Only first|None|Every source is already reached.
+service|How much remains after burst 7 gets quantum 3?|4|3|0|One turn consumes three units.
+service|How many rotations precede Josephus elimination for k=4?|3|4|5|The front counts as one.
+service|What if fresh fruit remains unreachable?|Return −1|Return zero|Restart forever|No finite minute reaches every cell.
+service?|How does level processing isolate new arrivals?|Consume exactly the initial frontier length.
+service?|Why mark when enqueueing?|Multiple parents could otherwise schedule the same child.
+service?|When might a priority scheduler starve a job?|Continuous urgent arrivals can indefinitely delay lower priorities.

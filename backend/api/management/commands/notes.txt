@@ -1,0 +1,58 @@
+A printed greeting is a useful smoke test for a new toolchain. Change only the text first, then try a missing quote to see how parsing fails.|Writing a message of length m takes Θ(m) output work.
+Check whether an error occurs while compiling or only after execution starts. A missing name in a later statement can still allow earlier lines to run.|Printing the name scales with its length.
+A flooring estimate multiplies width by height. Use the same unit in both measurements and test a zero width before ordering materials.|A fixed number of arithmetic operations and temporary values.
+A bank ledger can keep withdrawals separate from deposits with the same scan. Decide explicitly how a zero transaction should be classified.|Θ(n) time for n transactions and Θ(1) auxiliary words.
+A billing system separates prices from quantities so a tariff change does not require rewriting the arithmetic. Keep units in identifiers such as rate_per_hour.|One multiplication with fixed-width operands uses constant work.
+A product form needs separate fields for a missing price, a price of zero and a product unavailable for sale. Avoid using one value for all three states.|Output work scales with the total length of the fields.
+A race timer splits total seconds into display units. Test 59, 60 and 3600 to see exactly when a carry crosses a boundary.|Parsing d digits reads d characters. The fixed-width conversion then needs two divisions.
+Swapping two items in a ranking updates every view that shares the list. Use a copy if a historical ranking must remain unchanged.|A pair of indexed list swaps needs constant extra references.
+Use quotient and remainder to pack items into complete cartons and count loose items. Work with a positive carton size.|A fixed number of word-sized operations.
+An invoice may apply a multiplier before a service fee. Work through both parenthesizations to identify which contract you actually want.|The expression has a fixed number of arithmetic and comparison steps.
+A dashboard calculating a conversion rate must handle a day with no visitors. Test a zero denominator before the division.|The guard can skip work. Both branches have a constant upper bound.
+A permissions field can store independent flags. OR grants a permission, AND with an inverted mask revokes it and XOR changes either state to the other.|Each mask operation on a fixed-width word takes constant work.
+A registration import might use one token for an identifier but a whole line for a name with spaces. Always check whether fields can contain whitespace.|Splitting a line of m characters requires Θ(m) scanning work.
+A sensor upload can announce a reading count before the values. Compare the declared and actual counts before dividing.|Reading n fixed-width numbers and storing them uses linear time and space.
+A receipt may require two visible decimal places even when the fractional part is zero. Compare the formatted strings when testing layout.|The number of written characters bounds the output work.
+In a batch judge, leaking a previous case’s total is easier to spot if the second case has an answer of zero. Run the cases in reverse order too.|For t pairs of bounded integers the loop costs Θ(t) time.
+A number can be positive and even at once. For mutually exclusive labels such as positive, negative and zero, choose a ladder instead.|Two independent tests have constant cost regardless of the input magnitude for fixed-width numbers.
+A discount tier table should be tested at every cutoff. Put the first matching tier in a table before encoding the conditions.|A ladder of k thresholds evaluates up to k comparisons.
+A drawing app should reject a degenerate shape before calculating its area. Sort or name the longest side so the test is easy to review.|Sorting exactly three values is constant work.
+A menu dispatcher should reject unknown commands rather than silently picking an operation. Use a final default branch.|This two-case dispatch has a fixed upper bound.
+A countdown display can show the current number before decreasing it. Moving the print after the update shifts the entire sequence by one.|Θ(n) iterations and Θ(1) extra words, excluding printed output.
+Digit removal is useful when validating a numeric identifier. If leading zeros carry meaning, keep the identifier as text.|Θ(log₁₀ n) digit steps for positive n and constant word storage in the fixed-width model.
+Use a product accumulator to count ways of ordering distinct objects. Verify the empty arrangement as well as the first two positive inputs.|Θ(n) multiplications. The exact factorial grows beyond a fixed-width word.
+When scanning log entries, skip irrelevant entries and stop on the first error. Preserve the original order to identify the earliest match.|Best case Θ(1), worst case Θ(n), with constant extra space.
+Round-robin pairings require a different set of opponents for each participant. Use distinct indices to avoid counting a match twice.|The triangular scan takes Θ(n²) time and constant auxiliary space.
+A checkout function returning a subtotal can be reused by both the display and tax calculation. A function that only prints it cannot be composed this way.|One arithmetic operation per call with fixed-width arguments.
+A pricing API can supply a standard rate while allowing explicit overrides. Use keyword arguments when two numeric arguments are easy to transpose.|A constant number of arguments and one multiplication per call.
+An event handler may mutate a shared queue without replacing the caller’s reference. Document this side effect in the contract.|List append is amortized constant time. A resize may copy all existing references.
+A coordinate calculation can combine a distance helper and a transform. A pure helper is easy to test with reversed endpoints and identical endpoints.|The nesting depth and work are constant for this composition.
+For many primality queries up to the same limit, mark multiples once instead of repeating trial division. Do not mark the prime itself.|Trial division costs O(√n) time and constant word storage. A sieve uses Θ(n) flags.
+Cutting two ribbons into equal longest pieces without waste is a GCD problem. Try an exact multiple as a quick check.|Euclid takes O(log min(a,b)) remainder steps for positive inputs and constant extra words.
+Fibonacci models the number of ways to climb steps one or two at a time after adjusting the initial values. Write the first three terms before coding.|Θ(n) additions and two retained sequence values. Integer bit lengths grow.
+Repeated squaring reduces the work in modular powers. Reduce after each multiplication to keep values small.|Θ(log exponent) iterations for a positive exponent. Large integer operations have additional bit costs.
+Digit checks are useful for validating number puzzles. Keep a copy of the original number before destructively extracting digits.|For d digits the code performs d powers and stores a string of length d.
+A text report aligns growing bars by adjusting leading spaces. Never rely on a tab to mean a fixed number of spaces.|The n rows contain Θ(n²) characters in total and the longest row uses Θ(n) space.
+A centered badge can mirror the top half around its middle. Test n=1 before larger shapes to catch a doubled center.|Θ(n²) output and Θ(n) temporary row space.
+Seat numbers in a triangular auditorium continue from the previous row. Sum row lengths to predict the final seat number.|Θ(n²) values are emitted. Printing each number also costs its digit length.
+Mirrored letters create symmetric labels. Cap unwrapped alphabet patterns at Z or define explicit wraparound.|For n rows, Θ(n²) character work and Θ(n) temporary row storage.
+Counting race orderings gives a natural factorial recurrence. Choose a winner, then order the remaining entrants.|Θ(n) calls and Θ(n) stack frames, ignoring integer bit costs.
+A directory traversal can process a folder before its children or after them. Deletion normally requires children first.|A linear chain of n calls needs Θ(n) frames even if each frame does constant local work.
+Cache repeated route counts in a branching stair problem. Inspect which keys already exist before making another call.|Θ(n) additions and Θ(n) cached entries and stack depth.
+List the legal Hanoi moves for two disks to verify the order. Counting moves and emitting the moves are different tasks.|The counting function uses Θ(n) calls and Θ(n) frames. Emitting every move costs Θ(2ⁿ).
+A contacts search may find a favorite immediately or scan to the end. Compare the same input distribution when evaluating implementations.|Worst-case Θ(n) comparisons and Θ(1) auxiliary storage.
+When comparing pairs of participants, exclude self comparisons explicitly. Triangular iteration avoids comparing both orders.|The loop performs n(n−1)/2 increments, or Θ(n²).
+Searching a sorted index can eliminate half the candidates at each probe. The sorted order is a prerequisite for discarding a half.|Θ(log n) iterations and constant auxiliary space for the iterative reduction.
+A growing message buffer pays occasional copying costs. Measure a sequence long enough to include several capacity changes.|The model simulates n appends in Θ(n) time. It tracks counts without allocating an actual buffer.
+A running total can process readings as they arrive. If later queries require individual readings, discarding them changes the contract.|Linear time and constant auxiliary words beyond the input.
+A spreadsheet needs independent row objects. Modify one cell in a test and check that cells in the same column of other rows stay unchanged.|Θ(rc) time and storage for r rows and c columns.
+Reversing a queue snapshot in place is safe only when no other consumer expects the original ordering.|Θ(n) time and Θ(1) extra references.
+Rolling state works when the next term needs only a fixed number of earlier terms. It cannot answer arbitrary earlier queries without recomputation.|Θ(n) additions and constant retained values, with growing integer bit lengths.
+To report a runner-up, specify whether ties count as distinct places. If every value is identical, define the missing-result behavior.|One scan costs Θ(n) time with two tracked values.
+A pair-matching service can locate a complementary amount in one scan. Store indices rather than only values when the output requires positions.|Expected Θ(n) time and O(n) extra entries with a hash table. A pairwise scan takes quadratic time.
+A rolling revenue report can update yesterday’s total with just the entering and leaving transactions. Use a real first window even when every value is negative.|Θ(n) work and constant auxiliary space for a fixed rolling sum. A prefix table takes Θ(n) space.
+In a change dispenser, test a greedy strategy on nonstandard denominations. If smaller optimal answers recur, store them by amount.|For target t and k coin types, O(tk) time and Θ(t) stored answers.
+A page requesting a deleted record may hold a stale index. Check bounds before fetching and decide how to represent missing results.|A bounds check followed by indexed list access takes constant work.
+A retry loop needs to decrease its remaining attempts on every failure. Check the state before and after a call that claims to change it.|A starting budget n gives n calls and constant active depth here.
+A policy change should be paired with regression tests at both sides of the threshold. Include the first eligible value, not just typical ages.|Two direct tests of a fixed threshold use constant work.
+An output checker can compare exact strings to catch missing trailing zeros. Compare the raw representation if whitespace is hard to see.|Comparing two strings of length m can inspect all m characters.

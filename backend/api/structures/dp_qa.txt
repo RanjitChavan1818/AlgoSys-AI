@@ -1,0 +1,75 @@
+states|Which makes caching useful?|Repeated states|Distinct calls only|Long variable names|Repeated work is reusable.
+states|What must a state describe?|All information needed for future choices|Entire execution log always|Only final output|Equivalent histories can merge.
+states|Which Fibonacci base gives zero?|F(0)|F(1)|F(2)|The sequence starts at zero.
+states|Single factorial recursion has which shape?|Chain|Full binary tree|Cycle|Only one subcall occurs.
+states|Which commits to a local choice?|Greedy|Full tabulation|Exhaustive branching|Greedy needs a safety proof.
+states?|What is optimal substructure?|An optimal answer can be assembled from optimal compatible subanswers.
+states?|How do you verify a recurrence?|Partition legal answers by the final decision and check coverage and boundary cases.
+cache|Which strategy caches on demand?|Memoization|Plain recursion|Sorting|Top-down stores completed states.
+cache|What is ways[0] for climbing stairs?|1|0|2|There is one empty climb.
+cache|How many stair ways for three steps using ones and twos?|3|2|4|111, 12 and 21.
+cache|Which computation order suits tabulation?|Dependencies first|Largest state first always|Random|Every read must be ready.
+cache|How many prior Fibonacci values suffice?|Two|One|All n always|The recurrence spans two entries.
+cache?|Why test cache membership explicitly?|A stored zero is still a hit.
+cache?|When does memoization skip table work?|Some states are unreachable from the requested goal.
+cache?|What can rolling storage lose?|Earlier decisions needed to reconstruct a path.
+choices|Which house conflicts with the last in a circle beyond its predecessor?|First|Second always|None|Endpoints are adjacent.
+choices|Picking house i rules out which prior index?|i−1|i−2|Zero always|Immediate neighbors conflict.
+choices|Frog cost between heights 2 and 8?|6|10|8|Use absolute difference.
+choices|What initializes unreachable jump costs?|Infinity|Zero|One|A missing path must not win.
+choices|Best nonadjacent sum of 3,4,5?|8|9|12|Take both endpoints.
+choices?|How do you trace a picked house?|Record it and move back two prefix lengths.
+choices?|Why split circular robbery?|At least one endpoint must be skipped when there are multiple houses.
+segments|How many decodings of 10?|1|2|0|Zero cannot stand alone.
+segments|How many decodings of 06?|0|1|2|Leading zero is invalid.
+segments|Which operation combines Word Break choices?|OR|Product|Minimum cost only|Any valid split suffices.
+segments|Maximum nonempty subarray of −5,−2?|−2|0|−7|Restart at the better element.
+segments|Maximum valid two-digit code?|26|27|99|There are 26 letters.
+segments?|Why keep a best ending here?|Only a contiguous suffix can extend to the next position.
+segments?|Why is an empty prefix segmentable?|It requires zero dictionary words.
+segments?|Which direction fills suffix states?|Backward so longer starting indices are ready.
+routes|Which predecessors for right and down movement?|Up and left|Down and right|Diagonal only|Reverse the allowed steps.
+routes|Paths through a blocked cell?|0|1|Infinity|No path can enter.
+routes|Open 2 by 2 grid path count?|2|3|4|Right-down and down-right.
+routes|Missing predecessor for minimum cost?|Infinity|Zero|Minus infinity|Invalid paths cannot improve a minimum.
+routes|Which rolling entry represents above before update?|dp[c]|dp[c−1]|dp[0] always|Current column still holds previous row.
+routes?|How do you recover a cheapest route?|Follow stored predecessor choices from destination then reverse.
+routes?|What if origin is blocked?|No paths exist including on a single-cell board.
+variants|How many previous columns can a falling path use?|Up to three|Always two|Only one|Straight or one sideways.
+variants|Triangle children from column c?|c and c+1|Only c−1|All columns|These are the adjacent lower positions.
+variants|Dungeon health must remain at least?|1|0|−1|Survival requires positive health.
+variants|Two robots on one cell collect it how often?|Once|Twice|Never|Shared fruit cannot be duplicated.
+variants|Square side three gives area?|9|6|3|Multiply side by itself.
+variants?|Why use the minimum of three neighbors for squares?|The shortest support limits the shared extension.
+variants?|Why two columns for cherry pickup?|Both robot positions affect available moves and shared rewards.
+variants?|Why solve dungeon backward?|Needed survival health depends on future losses and gains.
+capacity|Which direction for compressed 0/1 budgets?|Descending|Ascending|Random|Avoid using current item twice.
+capacity|Which direction allows unbounded reuse?|Ascending|Descending|Neither|Smaller budgets already include this item.
+capacity|Which exact subset sum starts reachable?|Zero|All|Only target|Empty choice makes zero.
+capacity|Which total prevents equal integer partition?|Odd|Even|Zero|Half must be integral.
+capacity|Which loop outside counts unordered coin combinations?|Coin|Amount|Last coin index randomly|Fixed coin order prevents permutation counting.
+capacity?|What does pseudo-polynomial mean here?|Work scales with numeric capacity which may be exponential in its bit length.
+capacity?|How do zeros affect subset counts?|Each zero doubles counts because taking and skipping are distinct.
+sequences|Which permits gaps?|Subsequence|Substring|Contiguous window|Order remains while positions may be skipped.
+sequences|Which LCS neighbor extends a match?|Diagonal|Left only|Above only|Consume both characters.
+sequences|Longest common substring mismatch resets to?|Zero|Maximum neighbor|One|Continuity breaks.
+sequences|Which tail is replaced in strict LIS?|First ≥ x|Last smaller|Always first|Equality must not lengthen the chain.
+sequences|LIS length of 2,2,2?|1|2|3|Strictly increasing excludes ties.
+sequences?|How to combine bitonic lengths?|Add increasing ending and decreasing starting lengths then subtract the shared peak.
+sequences?|Why are tails insufficient for reconstruction?|Different positions may come from incompatible index sequences.
+sequences?|How to count ties in LIS?|Add predecessor counts for transitions reaching the same best length.
+intervals|Edit distance from empty to abc?|3|1|0|Insert three characters.
+intervals|Which order for interval DP?|Increasing length|Decreasing length|Random|Splits use shorter ranges.
+intervals|One matrix needs how many scalar multiplications?|0|1|Its area|There is no multiplication.
+intervals|What does wildcard question mark consume?|One symbol|Zero or more|Only a digit|It matches any single character.
+intervals|How many ways to form the empty subsequence?|1|0|Source length|Skip everything.
+intervals?|Why choose the last balloon?|Its external neighbors are fixed after the interior is cleared.
+intervals?|How to find minimum palindrome insertions?|Subtract longest palindromic subsequence length from total length.
+compressed|Which tree order computes child states first?|Postorder|Preorder|Level order|Children report before the parent.
+compressed|What must children do if parent is taken?|Skip|Take|Double weight|Adjacent picks conflict.
+compressed|What increments completed stock transactions?|Sell|Buy|Wait|A sale closes one trade.
+compressed|Which mask operation adds city i?|Set bit i|Clear bit i|Shift every city|One bit encodes each visit.
+compressed|What tracks equality to a digit bound so far?|Tight flag|Tree height|Profit|A tight prefix limits the next digit.
+compressed?|Why retain the last city for TSP?|Future edge costs depend on the current endpoint.
+compressed?|How does a one-day cooldown change buying?|Use cash from two days earlier to prevent buying immediately after a sale.
+compressed?|What information moves downward in rerooting?|Contributions from outside the child subtree excluding that child's own result.

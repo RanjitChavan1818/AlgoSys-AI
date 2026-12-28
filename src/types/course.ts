@@ -1,0 +1,161 @@
+import type { Difficulty } from "./learning";
+export type Lesson = {
+  aliases?: string[];
+  previousParts?: number;
+  sections?: Record<string,string>;
+  revision?: string[];
+  initialSection?: string;
+  slug: string;
+  title: string;
+  minutes: number;
+  completed: boolean;
+  bookmarked: boolean;
+  visited: boolean;
+  current: boolean;
+  questions: number;
+  tasks: number;
+  best: number | null;
+  solved: string[];
+};
+export type Chapter = {
+  slug: string;
+  title: string;
+  description: string;
+  level: Difficulty | "Advanced" | "Easy to Advanced" | "Easy to Medium" | "Medium to Advanced";
+  position: number;
+  minutes: number;
+  xp: number;
+  progress: number;
+  mastery: number;
+  lessons: Lesson[];
+};
+export type Course = { chapters: Chapter[]; runner: boolean };
+export type Task = {
+  difficulty?: Difficulty;
+  id: string;
+  title: string;
+  hint: string;
+  limit?: number;
+  statement?: string;
+  bounds?: string;
+  sample: { input: string; output: string };
+  extraSample?: { input: string; output: string };
+  passed?: boolean;
+};
+export type Question = { title: string; kind: string; options: string[] };
+export type Result = {
+  score: number;
+  correct: number;
+  total: number;
+  feedback: { answer: number; reason: string }[];
+  analysis?: { chapter: string; correct: number; total: number; revise: string[] }[];
+};
+export type Example = {
+  lines: string[];
+  label?: string;
+  explanation?: string;
+  code: string;
+  stdin: string;
+  output: string;
+  steps: {
+    line: number;
+    event: string;
+    frame: string;
+    values: Record<string, string>;
+    output: string;
+  }[];
+};
+export type Detail = {
+  dsa?: NonNullable<Detail["search"]> & { mode: string; diagram: string };
+  linked?: NonNullable<Detail["search"]> & { mode: string; diagram: string; methods: string[][] };
+  sorting?: NonNullable<Detail["search"]> & { id: import("@/lib/sort-lab").SortId };
+  search?: {
+    algorithm: string;
+    interviews: string[][];
+    mistakes: string[][];
+    portable: {
+      title: string;
+      run: string;
+      notes: string[];
+      code: Record<string, string>;
+      output: string;
+    }[];
+  };
+  lab?: string;
+  related: string[];
+  application: string;
+  cost: string;
+  theory: string;
+  readings?: Record<"Python" | "C" | "C++" | "Java", NonNullable<Detail["reading"]> & {
+    code: string;
+    output: string;
+  }>;
+  interviews?: [string,string][];
+  reading?: {
+    stringPage?: boolean;
+    searchPage?: boolean;
+    recursive?: {title:string;intro:string;code:string;output:string;explanation:string};
+    workshop?: boolean;
+    explorer?: "patterns" | "problems" | "stack" | "analysis";
+    analysis?: "growth" | "operations" | "tradeoff" | "memory";
+    cases?: Array<{
+      key: string;
+      title: string;
+      intro: string;
+      explanation: string;
+      searchMode?: string;
+      stringLab?: string | null;
+      broken?: string;
+      symptom?: string;
+      argument?: string;
+      details?: [string, string][];
+      code: string;
+      output: string;
+    }>;
+    inlineExamples?: boolean;
+    lead: string;
+    stdin?: string;
+    blocks: Array<{
+      heading: string;
+      fold?: boolean;
+      formula?: string;
+      lab?: import("@/lib/math-steps").MathLabKind;
+      text?: string;
+      table?: string[][];
+      practice?: string[];
+      pseudocode?: string;
+      snippet?: string;
+      stdin?: string;
+      output?: string;
+      flow?: [string, string][];
+      decision?: [string, string, string];
+    }>;
+    title: string;
+    intro: string;
+    explanation: string;
+    review: [string, string];
+  };
+  note: string;
+  bad: string;
+  fix: string;
+  why: string;
+  examples: Example[];
+  translations: Record<"Java" | "C" | "C++" | "output", string>;
+  questions: Question[];
+  problems: Task[];
+};
+export type Final = {
+  questions: Question[];
+  problems: Task[];
+  last: Pick<Result, "score" | "correct" | "total"> | null;
+};
+export type Outcome = {
+  visible?: Array<{ input: string; expected: string; actual: string; exitCode: number; passed: boolean }>;
+  sampleOutput?: string;
+  solution?: string;
+  passed?: number;
+  total?: number;
+  accepted?: boolean;
+  output?: string;
+  exitCode?: number;
+};

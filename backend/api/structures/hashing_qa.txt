@@ -1,0 +1,45 @@
+indices|Average time to look up a key in a hash map?|O(1)|O(log n)|O(n)|Assumes cheap keys, uniform hashing and bounded load.
+indices|Worst chained lookup with n colliding keys?|O(n)|O(1)|O(log n)|The whole chain may be scanned.
+indices|17 modulo 5 maps where?|2|3|5|The remainder is two.
+indices|Equal keys must have what?|Equal hashes|Different indices|Different types|Equal keys must follow the same search.
+indices|Which supports ordered ranges naturally?|Sorted array|Hash bucket|Unordered set|Sorted neighbors occupy nearby positions.
+indices?|Why compare full keys?|Different keys may have equal hash values.
+indices?|Does hashing encrypt an identifier?|No. Table hashes may be predictable and have no decryption contract.
+resize|Three live keys in six buckets give load?|0.5|2|3|Divide live count by capacity.
+resize|What happens to load after overwriting a key?|Unchanged|Doubles|Increases by one|Cardinality is unchanged.
+resize|What must change during resize?|Bucket placement is recomputed|Key identity|User values|Capacity affects indices.
+resize|Which growth policy spreads copy costs?|Doubling|One slot per growth|Never allocate|Geometric capacities sum linearly.
+resize|Which scheme allows load above one?|Chaining|Linear probing|Double hashing|Chains hold multiple entries.
+resize?|Why separate grow and shrink thresholds?|A small fluctuation should not trigger repeated rebuilds.
+resize?|What happens to tombstones on rebuild?|Copy only live entries into clean slots.
+resize?|Can one insertion still be expensive?|Yes. A resize can relocate every live key.
+collections|Which Python type counts directly?|Counter|tuple|range|Counter maps items to multiplicities.
+collections|Which stores unique keys without associated values?|Set|List|Queue|A set represents membership.
+collections|Which operation retains shared keys only?|Intersection|Union|Difference|Membership must hold in both.
+collections|What does Python dict iteration preserve?|Insertion order|Sorted order|Reverse key order|Keys follow insertion history.
+collections|Which Java methods must agree?|equals and hashCode|size and clear|sort and reverse|Equal objects require equal hashes.
+collections?|How to compute symmetric difference?|Keep keys in exactly one input set.
+collections?|Why avoid mutable hash fields?|Changing the bucket after insertion can make a key unreachable.
+probes|Which probing creates primary clusters?|Linear|Chaining|Independent random placement|Runs of occupied slots attract more collisions.
+probes|What preserves search after deletion?|Tombstone|Never-used marker|Sorting|Search continues over deleted entries.
+probes|Which sequence uses squared offsets?|Quadratic|Linear|Chaining|The offset grows as i squared.
+probes|What must a full-cycle step satisfy?|Coprime with capacity|Equal capacity|Zero|Otherwise some slots cannot be visited.
+probes|What ends an unsuccessful probe early?|Never-used slot|Tombstone|Unequal key|Insertion would have stopped there.
+probes?|Why scan beyond the first tombstone?|The key might already exist farther along.
+probes?|What is secondary clustering?|Equal initial hashes follow identical probe sequences.
+probes?|How does chaining delete?|Locate the equal record and unlink it without affecting other entries.
+frequency|Two Sum with x=4 and target 11 needs?|7|15|4|Subtract the current value.
+frequency|A majority of six needs at least how many?|4|3|2|It must exceed half.
+frequency|Which starts a consecutive run?|Missing predecessor|Missing successor|Even number|Only the smallest has no previous integer.
+frequency|Which key groups anagrams?|Sorted letters|First letter|Length alone|Sorted letters retain multiplicities.
+frequency|What detects a nearby duplicate?|Last index|Largest key|Global sum|Compare current and last positions.
+frequency?|Why use two maps for isomorphism?|A reverse map prevents two inputs mapping to the same output.
+frequency?|How to count duplicate complement pairs?|Add all prior occurrences of the complement before recording the current value.
+prefix|Which prefix frequency starts at one?|Zero|One|Target always|Include the empty range endpoint.
+prefix|A repeated prefix implies which sum?|Zero|One|Prefix value|The difference vanishes.
+prefix|Which index maximizes a matching range?|Earliest|Latest|Middle|An earlier start increases length.
+prefix|Which replacement balances binary counts?|Zero becomes −1|One becomes 2|Zero remains zero|Opposing contributions cancel.
+prefix|What follows a rolling hash hit?|Verify characters|Always accept|Skip window|Different strings can collide.
+prefix?|Why use equal remainders?|Their difference is a multiple of the divisor.
+prefix?|Why never move window left backward?|Previously excluded duplicates could reenter.
+prefix?|When may minimum window shrink?|While all required frequencies are covered, recording each valid length.

@@ -1,0 +1,14 @@
+CREATE TABLE public.profiles (id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE, name text NOT NULL DEFAULT '', college text NOT NULL DEFAULT '', year text NOT NULL DEFAULT '', bio text NOT NULL DEFAULT '', avatar_url text NOT NULL DEFAULT '');
+GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated; GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY profile_read ON public.profiles FOR SELECT TO authenticated USING (id = auth.uid());
+CREATE POLICY profile_insert ON public.profiles FOR INSERT TO authenticated WITH CHECK (id = auth.uid());
+CREATE POLICY profile_update ON public.profiles FOR UPDATE TO authenticated USING (id = auth.uid()) WITH CHECK (id = auth.uid());
+CREATE TABLE public.learning_activity (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, kind text NOT NULL, activity_key text NOT NULL, answers jsonb NOT NULL DEFAULT '{}', score integer NOT NULL DEFAULT 0, elapsed integer NOT NULL DEFAULT 0, created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(user_id, kind, activity_key));
+GRANT SELECT ON public.learning_activity TO authenticated; GRANT ALL ON public.learning_activity TO service_role;
+ALTER TABLE public.learning_activity ENABLE ROW LEVEL SECURITY;
+CREATE POLICY activity_read ON public.learning_activity FOR SELECT TO authenticated USING (user_id = auth.uid());
+CREATE TABLE public.reward_receipts (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL, activity_key text NOT NULL, xp integer NOT NULL CHECK (xp >= 0), created_at timestamptz NOT NULL DEFAULT now(), UNIQUE(user_id, activity_key));
+GRANT SELECT ON public.reward_receipts TO authenticated; GRANT ALL ON public.reward_receipts TO service_role;
+ALTER TABLE public.reward_receipts ENABLE ROW LEVEL SECURITY;
+CREATE POLICY reward_read ON public.reward_receipts FOR SELECT TO authenticated USING (user_id = auth.uid());

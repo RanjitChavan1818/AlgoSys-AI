@@ -1,0 +1,21 @@
+Middle node|Count n then revisit index n//2.|Start slow and fast together → advance 1 and 2 while safe → return slow.|O(n) time, O(1) space. Empty has no middle.
+Nth from the end|Save every node and index backward.|Reject k below one → advance lead k links or reject → move both until lead ends.|O(n) time, O(1) space. A gap of n selects head.
+Remove nth from end|Count then search again for the predecessor.|Place a dummy before head → open gap k → stop lead at tail → bypass follower.next.|O(n) time, O(1) space. k=n removes head.
+Cycle length|Store each first visit index and subtract on repetition.|Find a Floyd meeting → walk once around that exact identity → count links.|O(n) time, O(1) space. Return zero without a meeting.
+Cycle entry and repair|Keep a set of visited nodes and cut the first edge reaching a seen node.|Find meeting → reset one to head → walk in lockstep → find incoming cycle edge → clear it.|O(n) time, O(1) space. For a self-loop cut the node’s own link.
+Swap adjacent pairs|Use a buffer of nodes then rebuild their order.|Keep a dummy predecessor → reverse each two-node block → join to the next pair.|O(n) time, O(1) space. An odd tail remains.
+Reverse an interval|Copy the range to a stack.|Find the range predecessor → repeatedly detach the item after the old first → insert it at the front.|O(n) time, O(1) space. A one-item range is unchanged.
+Reverse full groups|Buffer k nodes per block.|Probe k links → save exclusive stop → reverse toward stop → reconnect and repeat.|O(n) time, O(1) space. k=1 is a no-op.
+Palindrome with restoration|Copy values and compare with a reversed array.|Find middle → reverse back half → compare from both ends → restore before returning.|O(n) time, O(1) space. Restore after mismatches too.
+Merge two sorted chains|Gather all values and sort again.|Keep a dummy tail → append the smaller head → append remaining run.|O(n+m) time, O(1) auxiliary space. Either input may be empty.
+Merge K Sorted Lists|Repeatedly rebuild one growing merged list.|Pair heads → merge each pair → repeat until at most one remains.|O(N log k) time for k≥2 nonempty lists plus O(k) setup, O(k) auxiliary space. Zero lists produce EMPTY.
+Merge Sort on nodes|Use quadratic insertion into a new sorted prefix.|Find first middle → cut → sort each half → stable merge.|O(n log n) time, O(log n) call stack. Stop before splitting a singleton.
+Stable partition|Store both groups in arrays.|Detach each node → append to low or high tail → join low to high.|O(n) time, O(1) space. One side may be empty.
+Rotate right|Move the tail to front repeatedly.|Handle empty → reduce k → close ring → cut after position n−1−k.|O(n) time, O(1) space. A full rotation restores the input.
+Reorder from both ends|Scan for the last node repeatedly.|Cut near middle → reverse second part → alternate saved successors.|O(n) time, O(1) space. Keep the odd center only once.
+Intersection by identity|Compare every pair of references.|Advance both pointers → switch to the opposite head at null → stop at identical pointers.|O(n+m) time, O(1) space. Two null pointers mean disjoint chains.
+Add Two Numbers|Convert full inputs to machine integers, risking overflow.|Add digits with carry → emit remainder → keep quotient → drain final carry.|O(max(n,m)) time, O(1) auxiliary space beyond the result. Treat a missing digit as zero.
+Copy random links|Rescan the original chain to find every random target.|Allocate clone per identity → assign next and random via the map → serialize target positions.|Expected O(n) time, O(n) map space. Null edges and self-links are valid.
+Flatten child chains|Find the tail of each child repeatedly before splicing.|Push the sibling then the child → pop the next visit → attach both directions → clear child.|O(n) time, O(depth) stack for a tree of chains. The grading format uses one child level.
+LRU request stream|Scan a list to find each requested key.|Lookup key → detach a hit or insert a miss → link after front → evict rear predecessor if needed.|Expected O(1) per request, O(capacity) storage. Capacity zero evicts every miss.
+Josephus elimination|Shift an array after each removal.|Start at the predecessor → advance k−1 modulo remaining size → unlink next and continue.|O(nk) upper bound, O(1) scratch beyond output. No elimination for an empty ring.

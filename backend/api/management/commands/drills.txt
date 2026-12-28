@@ -1,0 +1,118 @@
+#1 Pseudocode
+3|READ a,b → SET x = a*b → OUTPUT x. What is missing for a rectangle with negative sides?|Reject nonpositive dimensions|Sort both sides|Repeat forever|Check the input contract before multiplying.
+4|SET s=0 → FOR x IN [2,5,1] → IF x>1 ADD x TO s. What is s?|7|8|5|Only 2 and 5 pass the condition.
+3|Which order computes a mean safely?|Read count, guard zero, divide|Divide before reading|Divide then guard zero|The guard must run before the risky operation.
+#2 Output
+1|x=3; y=x; x=9; print(y)|3|9|12|Rebinding x does not change y.
+2|print(bool("False"))|True|False|None|A nonempty string is truthy.
+3|print(int("07")+2)|9|072|7|The integer parser treats the digits as decimal.
+4|a=[1]; b=a; b.append(3); print(len(a))|2|1|0|Both names refer to one list.
+3|print(0.1+0.2==0.3) in ordinary Python floats|False|True|None|The sum and the literal round to different binary values.
+#3 Output
+1|print(17 % 5)|2|3|12|Three full groups leave two.
+1|print(2 ** 3 ** 2)|512|64|36|Exponentiation groups to the right.
+2|print(12 - 4 - 3)|5|11|7|Subtraction groups to the left.
+2|print(3 + 4 * 2)|11|14|10|Multiply before adding.
+3|print(False and 1/0)|False|ZeroDivisionError|True|The right side is skipped.
+3|print(4 if 0 else 9)|9|4|0|Zero is false.
+4|print(6 & 3)|2|7|5|110 and 011 share only the middle bit.
+4|print(6 ^ 3)|5|2|7|XOR selects the differing positions.
+4|print(3 << 2)|12|6|1|Each left shift doubles the value.
+4|print(9 >> 1)|4|5|18|One low bit is discarded.
+#4 Input/output
+1|input() reads 0042. What is len(input_value)?|4|2|42|Text retains both leading zeros.
+2|How many tokens does "  a   b ".split() produce?|2|3|5|Adjacent whitespace is one separator.
+2|The first token in 3 5 7 9 is a count. What is the average?|7|6|8|Only the last three tokens are measurements.
+3|What should 1.5 look like with .3f?|1.500|1.50|1.5|Three digits must follow the decimal point.
+4|The header says two test cases and each uses two lines. Total lines including header?|5|4|3|One header plus four data lines.
+#5 Debug drill
+1|An even positive number must receive both labels. Why does elif lose one?|Only the first matching branch runs|Modulo changes the number|The second test always runs|Use two independent if statements.
+2|A score of 90 earns B because >=80 appears before >=90. Repair it.|Test >=90 first|Replace both tests with ==|Start with >=0|The more general test masks the specific one.
+2|A boundary accepts ages 18 and above. Which test wrongly rejects 18?|age > 18|age >= 18|age > 17 for integer ages|Strict greater-than excludes the cutoff.
+3|Why does a+b>=c misclassify 1,2,3 as a triangle?|Equality is degenerate|All odd sides fail|The sum must be smaller|The two shorter sides must exceed the largest strictly.
+4|A Python match variable catches all menu choices. How do you match literal stop?|case "stop":|case stop:|case _:|A bare name binds rather than comparing text.
+#6 Dry run
+1|List the indices visited by range(5,0,-2).|5 3 1|5 3 1 0|3 1|Subtract two and stop before zero.
+1|How many times does range(2,2) iterate?|0|1|2|The start already meets the exclusive stop.
+2|How many floor divisions by 10 reduce 1000 to zero?|4|3|1|The values become 100, 10, 1 and 0.
+2|Starting at 1 and doubling while below 10, what is the final value?|16|8|10|The last pass doubles eight.
+3|Start with product 1. Multiply by 1,2,3. What is the product after the second pass?|2|6|3|The first two factors are 1 and 2.
+3|Start s=5 and add 2 three times. What is s?|11|10|6|The initial five is retained.
+4|Break before printing 3 in 1..5. Which values print?|1 2|1 2 3|1 2 4 5|No later iteration runs.
+4|Skip even entries in [2,5,4,1]. What remains?|5 1|2 4|1|Continue skips just the current body.
+5|A 3 by 4 nested traversal increments once per cell. How many increments?|12|7|16|Multiply independent dimensions.
+5|Inner range(i) for i in range(4). Total inner passes?|6|10|16|Add zero, one, two and three.
+#6 Debug drill
+1|range(1,n) omits n. Which stop includes it?|n+1|n-1|0|The stop is excluded.
+2|while n>0 repeats forever with n=1. Which update terminates it?|n -= 1|n += 1|n = n|A decreasing positive measure reaches zero.
+3|Why is a running product always zero?|It started at zero|It started at one|The loop is nested|Zero annihilates every factor.
+4|A continue bypasses a while loop counter update. What is the likely failure?|Infinite repetition|A syntax error|Automatic break|Update before the branch or use for.
+5|A total equals only the final row sum. Where was it likely reset?|Inside the outer loop|Before all loops|After returning|An outer-loop reset discards prior rows.
+#7 Output
+1|def f(): return 3. What is f()+2?|5|3|None|The caller receives the returned integer.
+2|For f(x,y=4) returning x*y, what is f(3)?|12|7|3|The omitted parameter uses four.
+2|For subtract(a,b) returning a-b, what is subtract(b=1,a=4)?|3|-3|5|Names assign four to a.
+3|A function rebinds its integer parameter to 9. Caller passed x=2. What is x afterward?|2|9|None|The local binding changes alone.
+4|double(square(3)) with ordinary arithmetic returns what?|18|36|12|Square first and then double.
+#8 Reasoning
+1|Which divisor makes 91 composite?|7|5|3|Seven times thirteen equals 91.
+1|Why begin crossing out at p² in a sieve?|Smaller multiples already have smaller prime factors|All smaller values are primes|To skip p²|A multiple kp with k below p has already been covered.
+2|Which pair replaces (35,15) after one Euclidean step?|15 and 5|20 and 15|35 and 5|The remainder of 35 divided by 15 is 5.
+2|Two events recur every 6 and 8 days. First shared day after today?|24|48|2|The least common multiple is 24.
+3|How many pairs can be selected from five distinct students?|10|20|25|Divide 5 times 4 by two to remove order.
+3|A progression starts at 4 with difference 3. Fifth term?|16|19|12|Add four differences.
+4|How many bits represent positive 16 without leading zeros?|5|4|16|Its highest set bit is position four.
+4|Which decimal number equals hexadecimal 1F?|31|25|16|One sixteen and fifteen units.
+5|Is 28 a perfect number?|Yes|No|It is prime|Its proper divisors sum to 1+2+4+7+14.
+5|What is the last digit of 2 raised to 10?|4|2|8|1024 ends in four.
+#9 Debug drill
+1|Row zero of an increasing triangle is blank. What width fixes it?|row+1|row|row-1|Zero-based coordinates need a one-character first row.
+2|A diamond has two widest rows. Which row must be skipped when mirroring?|The widest|The first|Every odd row|The middle row belongs to both halves.
+2|A hollow square loses its corners. Which rule keeps every border cell?|Row or column is extreme|Both coordinates are interior|Row equals column|The union of the four borders includes the corners.
+3|Floyd’s triangle restarts at one every row. Move initialization where?|Before the outer loop|After every print|Inside the inner loop|Keep one counter across rows.
+4|Why does an alphabet pyramid show ABB A without the space instead of ABA?|The reflected half includes its peak|A has code 65|Row indexing starts at zero|Exclude the peak before reflection.
+#10 Dry run
+1|How many fact frames coexist for fact(3) with base zero?|4|3|6|The calls are 3, 2, 1 and 0.
+1|What does 4 times fact(3) return?|24|12|6|The smaller call returns six.
+2|Print n before calling f(n-1) until zero excluded. Starting at 3 gives what?|3 2 1|1 2 3|3 2 1 0|Printing precedes descent.
+2|Print n after calling f(n-1) until zero excluded. Starting at 3 gives what?|1 2 3|3 2 1|0 1 2 3|Returning reverses the order.
+3|How many calls including itself for naive fib(3) with bases 0 and 1?|5|3|4|The root has subtrees with three calls and one call.
+3|Which argument recurs twice directly under the two subtrees of fib(4)?|2|4|3|Both fib(3) and the other child require fib(2).
+3|How many distinct arguments occur for cached fib(5) including bases?|6|5|8|Each integer from zero through five occurs.
+4|What is the minimum number of moves for two Hanoi disks?|3|2|4|Move the small disk, then large, then small.
+4|What is the first smaller Hanoi task with four disks?|Move three to the spare peg|Move four to the destination|Move one directly to the destination|The largest disk must be uncovered.
+4|How many leaves in a depth-three tree with two branches per level?|8|6|7|Double the leaf count three times.
+#11 Code analysis
+1|For a list, what is the tight cost of a[5] with a valid index?|Θ(1)|Θ(n)|Θ(log n)|Direct indexing computes an offset.
+1|A search stops immediately on a match. Which case is constant?|First element matches|No match|Last element matches|One comparison suffices at the first position.
+2|Two successive n-pass loops have what tight growth?|Θ(n)|Θ(n²)|Θ(1)|The costs add.
+2|Three independent nested loops of n steps each have what tight growth?|Θ(n³)|Θ(3n)|Θ(n²)|Each level multiplies the number of visits.
+2|A loop of n passes does m operations in each. Tight growth?|Θ(nm)|Θ(n+m)|Θ(n)|Neither dimension can be ignored.
+2|How many swaps can one pass of standard bubble sort perform on n elements?|At most n−1|Exactly n²|Always zero|One pass compares adjacent pairs.
+3|An index doubles from one to n. Tight iteration growth?|Θ(log n)|Θ(n)|Θ(n²)|Powers of two reach n in logarithmic steps.
+3|Merge sort processes n items at each of log n levels. Tight total?|Θ(n log n)|Θ(log n)|Θ(n²)|Multiply per-level cost by height.
+4|Enumerating all subsets reaches how many leaves?|2ⁿ|n²|n!|Each item offers two independent choices.
+4|Producing every order of n distinct values yields how many arrangements?|n!|2ⁿ|n|There are n choices then n−1 and so on.
+#11 Optimization
+1|Which structure usually speeds repeated membership tests on unsorted data?|Hash set|Repeated full scan|Nested scan|A set can trade storage for expected constant lookup.
+2|Only unordered pairs matter. Which condition avoids symmetric duplicates?|i < j|i != j|All i and j|Exactly one of the two orientations satisfies strict ordering.
+3|Many searches on a sorted array can use what strategy?|Binary search|Enumerate permutations|Compare every pair|Discard half the remaining ordered interval each step.
+4|Which change reduces repeated Fibonacci work?|Cache by argument|Print every call|Duplicate both recursive calls|Store one result per argument.
+4|How should a resizable array grow to avoid copying on every append?|Geometrically|One slot per resize|Never allocate|Doubling spreads copying over many appends.
+#12 Memory optimization
+1|Only the total is required. What can replace a list of all partial sums?|One accumulator|A matrix|A second list|Each new total replaces the preceding one.
+2|Very few matrix entries are nonzero. Which storage can save memory?|Store nonzero coordinates|Always store every zero|Duplicate the matrix|A sparse representation scales with populated entries.
+3|Which reversal strategy avoids a full copy?|Swap symmetric pairs|Build a new reversed list|Duplicate each item|One pair of positions is enough.
+4|What removes the linear call stack of ordinary recursive factorial?|An iterative product|More recursive calls|A larger input|Iteration keeps one active frame.
+4|Only the latest Fibonacci term matters. How many previous values are needed for the recurrence?|Two|All terms|None|The recurrence reads the last two values.
+#14 Test design
+1|Which input reveals a divide-by-zero bug in 10/(x-1)?|1|0|10|The denominator vanishes at one.
+1|A list has four elements. First invalid nonnegative index?|4|3|1|The valid range ends at three.
+1|Which value tests an absent optional reference?|None|An empty list|A string containing None|Absence differs from an empty object.
+2|A decrement loop hangs. Which state should you watch?|The guard variable|The font size|The file name|The guard must eventually fail.
+2|Which case is best for a first manual trace?|Smallest reproducing input|Largest possible random input|A passing unrelated case|Reduce irrelevant state while retaining the failure.
+3|Which input exposes a maximum wrongly initialized to zero?|[-5,-1]|[1,2]|[0,1]|All candidates are below the incorrect initial value.
+3|A sorting routine loses repeated entries. Which test is useful?|[2,2,1]|[1,2,3]|[]|Equal values exercise multiplicity.
+3|Which input directly tests the base case of factorial defined at zero?|0|1|5|The answer should be one without descent.
+4|Which test is likely to expose quadratic growth?|Largest permitted size|Empty input only|One item only|The growth gap widens at scale.
+4|A spec requires two decimals. Which expected string reveals lost trailing zeros?|3.00|3.14|3.12|Default float conversion often prints only one fractional digit.

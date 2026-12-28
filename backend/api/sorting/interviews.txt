@@ -1,0 +1,30 @@
+bubble|Why does the maximum reach the end in one pass?|After each comparison the larger candidate sits on the right, ready for the next comparison. No following item can stop the maximum.
+bubble|Can Bubble Sort be stable in descending order?|Yes. Only swap when the left key is strictly smaller. Equal items retain arrival order.
+bubble|Why can a nearly ordered array still take many passes?|A small trailing element can move left just once per forward pass, even with few inversions.
+bubble|Can the active region end before the previous pass boundary?|Yes. Record the last exchange location. Everything beyond it was already ordered during the remaining comparisons.
+bubble|What is the exact maximum swap count?|For distinct reversed input every pair is inverted. Each exchange removes one inversion, so the count is n(n−1)/2.
+selection|How do you prove the next selected element belongs at the start?|Earlier picks already hold the smallest keys. The least remaining key must immediately follow them.
+selection|Why does a no-swap round fail to prove sortedness?|The first unsorted key could already be the minimum while later values remain inverted, as in [1,3,2].
+selection|When can selection beat bubble on writes?|On reversed data it performs at most n−1 distant exchanges while bubble must exchange every inverted pair.
+selection|Why choose the first minimum in stable selection?|Choosing a later tie moves it before an earlier equal key even if all displaced records shift together.
+selection|Can selection find a few smallest keys without finishing?|Stop after k rounds. The prefix contains the k smallest values in order using O(kn) comparisons.
+insertion|Why is the prefix sorted after inserting one key?|Every larger predecessor moves one position without changing relative order. All items before the new slot are at most the key.
+insertion|Can insertion work on a linked list?|Yes. Find the predecessor by scanning then relink the new node. Locating the slot still takes linear time per item.
+insertion|When would binary insertion help?|For expensive comparisons and inexpensive record moves, logarithmic position searches can reduce overall work.
+insertion|How can you keep a linear best case with binary insertion?|Check the last sorted item first. If it already precedes the key, skip the binary lookup and shifts.
+insertion|Why use insertion in a hybrid algorithm?|Small runs fit in cache, need little setup and avoid repeated recursive calls. The cutoff should be measured.
+merge|Why does merging two sorted runs need at most n−1 comparisons for n total items?|Each comparison consumes one item. Once only one remains, copying finishes without a comparison.
+merge|Can the buffer be reused?|Allocate one array of length n and reuse disjoint ranges or recycle it after each merge. This avoids repeated allocations.
+merge|How can a merge count inversions?|When a strictly smaller right head wins, add the number of unconsumed left items. Each forms one cross-run inversion.
+merge|How do you split a linked list safely?|Move a fast pointer twice per slow step, then sever the link before the second half. Both recursive calls must receive shorter lists.
+merge|Why is merging useful for data larger than RAM?|Sort chunks independently, then combine runs using sequential reads and small input buffers instead of random disk access.
+quick|Why does partitioning need no final merge?|Every key on the left belongs before every key on the right. Sorting both sides completes the global order.
+quick|Can median-of-three force logarithmic depth?|No. Three samples can miss most of the distribution. Carefully arranged input can still give consistently poor splits.
+quick|How do all-equal keys affect Lomuto?|With ≤, every item joins the left side and only the pivot is removed. Three-way partition removes the whole equal band at once.
+quick|Why must Hoare advance after exchanging equal keys?|Otherwise both scans can stop again at the same pair. Advancing the pointers guarantees progress.
+quick|Can stack space stay logarithmic while time is quadratic?|Yes. Recurse on the smaller side and iterate over the larger side. The total comparisons can still sum to quadratic work.
+heap|Does a max heap store every level in sorted order?|No. Each parent dominates its children. Siblings and nodes in different branches have no required relative order.
+heap|Why is the last internal node floor(n/2)−1?|A parent must have left child 2i+1 below n. The largest integer satisfying that inequality is floor(n/2)−1.
+heap|Why can successive insertions cost more than heap construction?|An inserted leaf may rise all the way to the root each time. Bottom-up sifting starts most nodes near their final depths.
+heap|Why can Quick Sort be faster despite weaker worst-case guarantees?|Partition scans usually access nearby memory. Heap operations jump between tree levels and may miss cache more often.
+heap|What is the cost of extracting the largest k values from raw data?|Build the heap in O(n), then perform k extractions in O(k log n). The sorted suffix contains those k values.

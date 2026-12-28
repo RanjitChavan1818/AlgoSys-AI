@@ -1,0 +1,20 @@
+scan|Can a scan beat binary search?|For a small unsorted input or a front-loaded target, a scan may finish before preprocessing would pay off. A stream may lack random access entirely.
+repeat|How do you return every occurrence without storing them all?|Yield each index immediately to a consumer. Working storage stays constant while the total output remains proportional to the hits.
+recursive|When is a sentinel inappropriate?|Never overwrite read-only data or a buffer other readers can observe. For an empty array there is no last cell to borrow.
+grid|Can a matrix scan handle uneven rows?|Yes. Iterate each row’s own columns and return coordinates. A single fixed-width flat mapping would be unreliable.
+frequency|Can you identify the first unique value on the first sighting?|Generally no. A later copy can invalidate the choice. Count then revisit original order, or maintain ordered candidates as counts change.
+halves|What proves binary search correct?|Any surviving match stays inside the interval. Order rules out the discarded side, and every unsuccessful step strictly shortens the interval.
+halves|How many probes for one million items at worst?|Twenty midpoint probes suffice because 2²⁰ exceeds one million. Each probe can involve multiple primitive comparisons.
+directions|Why is a linked list a poor binary search target?|Finding the middle requires traversal. Even with logarithmic key comparisons, walking the links can require linear time.
+directions|How do you preserve original indices when sorting?|Sort pairs of value and original index and decide how duplicates should be ordered. Include the preprocessing and storage cost.
+bounds|What invariant defines a lower bound?|All indices below lo contain smaller values. Every valid index at or above hi qualifies. The unknown region shrinks to zero.
+bounds|How would you count keys in a closed value range [a,b]?|For a≤b subtract lower_bound(a) from upper_bound(b). This includes both endpoints without forming b+1.
+duplicates|Can an ordinary successful binary search return the first match?|It may do so by chance. To guarantee it, keep searching toward smaller indices or check the lower bound.
+neighbors|How do you resolve the nearest-value tie?|State a deterministic contract. Compare floor and ceiling distances, preferring the floor on equality if the smaller key wins.
+rotation|Why can rotated search become linear with repeats?|Equal low, middle and high values can mask the pivot. Removing ambiguous boundaries one at a time may inspect nearly every position.
+structure|Must a peak be the global maximum?|No. A strict local peak exceeds its neighbors. Multiple peaks can exist even when all adjacent values differ.
+virtual|Can sorted rows and columns suffice for a flattened search?|No. In [[1,4],[2,5]] row-major order drops from 4 to 2. A staircase search from the upper right works instead.
+capacity|How do you prove a speed predicate is monotone?|For each positive pile, ceiling division by a larger speed cannot require more hours. Summing preserves that order.
+capacity|Why is greedy loading safe for fixed capacity?|Taking the longest legal prefix leaves the shortest remaining suffix. By induction no competing schedule can ship more packages by the same day.
+partition|Why does earliest feasible cow placement work?|Move the first placement to the earliest stall. This never reduces space for later choices. Repeat the exchange for each following cow.
+partition|How does the median cut handle even totals?|Both halves have equal size. Average the greatest left value and smallest right value using arithmetic wide enough to avoid overflow.

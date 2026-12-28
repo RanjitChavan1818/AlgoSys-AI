@@ -1,0 +1,11 @@
+import { Link } from "@tanstack/react-router";
+import { ArrowLeft, CheckCircle2, Trophy, XCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { PageTitle } from "@/components/learning/Common";
+import { gradeQuiz, type QuizAttempt } from "@/lib/quiz";
+import type { Assessment } from "@/types/learning";
+export function Results({assessment:a,attempt}:{assessment:Assessment;attempt:QuizAttempt|null}){
+ if(!attempt)return <><PageTitle title="No assessment result yet" subtitle="Complete this assessment to see your score and explanations."/><Button asChild><Link to="/assessments/$assessmentId" params={{assessmentId:a.id}}>Start {a.title}</Link></Button></>;
+ const grade=gradeQuiz(a.questions,attempt.answers);
+ return <><Button variant="ghost" asChild className="mb-3"><Link to="/assessments"><ArrowLeft/>Assessments</Link></Button><PageTitle title="Assessment complete" subtitle={a.title} action={<Trophy className="size-8 text-gold"/>}/><div className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-4">{[["Score",`${grade.score}%`],["Correct",`${grade.correct}/${grade.total}`],["Accuracy",`${grade.accuracy}%`],["XP gained",`+${attempt.xp}`]].map(([k,v])=><div className="panel p-5" key={k}><p className="text-xs text-muted-foreground">{k}</p><p className="mt-2 text-2xl font-semibold text-cyan">{v}</p></div>)}</div><h2 className="mb-5 font-semibold">Answer review</h2><div className="divide-y">{a.questions.map((q,i)=>{const correct=attempt.answers[q.id]===q.answer;return <section key={q.id} className="py-5"><div className="flex items-start gap-3">{correct?<CheckCircle2 className="mt-1 size-5 shrink-0 text-success"/>:<XCircle className="mt-1 size-5 shrink-0 text-destructive"/>}<h3 className="text-sm font-medium leading-6">{i+1}. {q.question}</h3></div><p className={`ml-8 mt-2 text-sm ${correct?"text-success":"text-destructive"}`}>Your answer: {q.options[attempt.answers[q.id]??-1]??"Unanswered"}</p><p className="ml-8 mt-1 text-sm text-success">Correct answer: {q.options[q.answer]}</p><p className="ml-8 mt-2 text-sm leading-6 text-muted-foreground">{q.explanation}</p></section>;})}</div><Button asChild variant="outline" className="mt-5"><Link to="/assessments/$assessmentId" params={{assessmentId:a.id}}>Try again</Link></Button></>;
+}

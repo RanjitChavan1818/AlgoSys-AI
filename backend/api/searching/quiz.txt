@@ -1,0 +1,55 @@
+scan|Why is linear search called sequential?|It examines consecutive positions|It halves the input|It sorts keys|The next candidate follows the current one.
+scan|Which ordering is required for a basic scan?|None|Ascending only|Descending only|No region is skipped based on value.
+scan|What is the expected successful probe count under uniform positions?|(n+1)/2|n²|log₂ n|Average the integers 1 through n.
+repeat|How much result space stores k matching indices?|Θ(k)|Θ(1) for all k|Θ(log k)|Every hit needs one position.
+repeat|Which result signals a missing index in these exercises?|−1|0|1|Index zero can be a hit.
+repeat|Which operation can safely stop at the first equality?|Membership|Total frequency|Last hit in a forward scan|One witness proves existence.
+recursive|Why save the last slot in sentinel search?|To restore the original value|To sort the buffer|To double the size|The temporary write must be undone.
+recursive|What stops recursion on a miss?|Index reaches length|First mismatch|First positive item|Only exhaustion rules out every candidate.
+recursive|Which implementation risks linear stack growth?|One recursive call per position|Iterative scan|Backward loop|Each pending call retains a frame.
+grid|Which coordinate changes fastest in row-major order?|Column|Row|Both together|Finish the current row first.
+grid|What should bound the inner loop on ragged data?|Current row length|First row length|Total rows|Row widths may differ.
+grid|What does Python string indexing normally select?|A Unicode code point|A UTF-8 byte|An entire word|Python exposes a sequence of code points.
+frequency|Which structure supports expected constant-time frequency updates?|Hash map|Unsorted linked list scan|Nested scan|Hash lookup is expected constant time under standard assumptions.
+frequency|How do you recover the earliest unique value after counting?|Scan original order|Sort keys|Take maximum key|The order of first appearance decides.
+frequency|Why avoid sorting for one lookup in unsorted data?|A scan avoids preprocessing|Sorting always loses values|A scan is logarithmic|Comparison sorting can cost more than the lookup.
+scan!|Find 6 in [4,8,6,2]. How many probes?|3|2|4|Compare 4 then 8 then 6.
+repeat!|Find the last 2 in [2,7,2,2]. Which index survives?|3|0|2|The final hit overwrites earlier indices.
+recursive!|Sentinel key 8 replaces the last 5 in [1,5]. What index is returned?|−1|1|0|The only equality is artificial.
+grid!|Which pair first holds 3 in [[1,3],[3,2]]?|(0,1)|(1,0)|(1,1)|Row zero is visited first.
+frequency!|Which value is earliest with a later copy in [6,2,2,6]?|6|2|Neither|The first position already has a later copy.
+halves|What justifies discarding a half in standard binary search?|Sorted order|Unique values alone|Even length|The midpoint bounds every value on one side.
+halves|Which is the initial closed high index?|n−1|n|1|Both endpoints must be valid positions when nonempty.
+halves|Why subtract low before halving?|Avoid overflow of the endpoint sum|Sort the input|Force an odd midpoint|The nonnegative difference fits the index type.
+directions|What is recursive binary search stack depth in the worst case?|Θ(log n)|Θ(n)|Θ(n²)|Each call roughly halves the interval.
+directions|Descending data has a middle value below the target. Where next?|Left half|Right half|Stop immediately|Larger values lie earlier.
+directions|Why pass indices instead of copied halves?|Avoid linear total copying|Guarantee uniqueness|Make the stack constant|Copied slice lengths can sum to nearly n.
+bounds|Which comparison defines a lower bound candidate?|≥ target|> target only|< target|Equality belongs to the qualifying suffix.
+bounds|What may upper bound return when the target is largest?|n|Always n−1|Always zero|No greater item exists.
+bounds|Which condition keeps a half-open interval nonempty?|lo < hi|lo ≤ hi|lo > hi|Equal endpoints describe an empty interval.
+duplicates|Which expression counts a sorted target run?|U−L|U+L|U−L+1|The upper endpoint is excluded.
+duplicates|Why continue left on equality for the first index?|Earlier equal keys may exist|Values are decreasing|Equality proves absence|A middle match need not be first.
+neighbors|Where is the floor value when U is positive?|a[U−1]|a[U]|a[0] always|The last qualifying value precedes the first greater one.
+neighbors|When is ceiling absent in nonempty data?|Target above maximum|Target below minimum|Target equals maximum|No entry reaches the requested value.
+rotation|What can hide the ordered half of a rotated array?|Equal endpoints and middle|Negative values|Odd size|Equal comparisons may reveal no direction.
+rotation|Which index gives right rotations modulo n for distinct values?|Minimum index|Maximum index|Middle index|The old first item is the minimum.
+structure|Why align a pair-search midpoint to even?|Pairs start at even indices before the singleton|Values are even|The length is even|One unpaired value flips later alignment.
+structure|Where can a peak be found on an upward slope at mid?|Strictly to the right|Only at mid|Only to the left|The rising run must end or reach the boundary.
+virtual|Which test avoids squaring positive m for a floor root?|m ≤ x DIV m|m ≥ x DIV m|m = x|Division avoids a large product.
+virtual|What permits binary search over flattened rows?|Global row-major ordering|Sorted columns alone|Equal row sums|Each row must follow the preceding one in order.
+capacity|What changes as banana speed increases?|Required hours never increase|Hours always double|Feasibility alternates|Each rounded pile time can only stay or decrease.
+capacity|What lower bound applies to unsplittable package capacity?|Heaviest package|Lightest package only|Zero always|Every package must fit individually.
+capacity|What does a linear check do to logarithmic answer search cost?|O(n log(R+1))|O(log n) regardless of R|O(R²) always|Multiply the check cost by the number of probes.
+partition|Why use an upper midpoint for last true with lo = mid?|Guarantee progress for two candidates|Avoid testing any endpoint|Find the first false|The midpoint must exceed lo whenever lo < hi.
+partition|What supports splitting a feasible group without increasing its maximum sum?|Nonnegative values|Sorted values alone|Distinct values|Each piece sums to at most its parent.
+partition|Which array should be searched for the median cut?|The shorter one|Always the first|Only the longer|Complementary cut indices stay valid.
+halves!|Closed [0,6] with a[3] below target. What is the new low?|4|3|2|Index three is excluded.
+directions!|In [9,7,5,3,1] search for 9. What is the second midpoint index?|0|1|3|After index two the interval is [0,1].
+bounds!|Lower bound of 4 in [1,4,4,6]?|1|2|3|The first equality is at one.
+duplicates!|Upper bound of 2 in [2,2,2]?|3|2|0|All three positions are at most two.
+neighbors!|Floor of 6 in [2,5,9]?|5|9|2|Five is the largest qualifying value.
+rotation!|Right shifts modulo length for [4,5,1,2,3]?|2|3|1|The minimum moved to index two.
+structure!|Peak index for [1,4,8,5,2]?|2|8|3|Eight exceeds both neighbors.
+virtual!|Flat index 7 with three columns gives which coordinates?|(2,1)|(1,2)|(3,1)|Seven divided by three gives quotient two and remainder one.
+capacity!|How many hours for piles [3,7] at speed 3?|4|3|5|One hour plus three hours.
+partition!|Best minimum gap for three cows at [1,2,4,8,9]?|3|4|2|Use 1,4,8. Gap four leaves no room for a third cow.

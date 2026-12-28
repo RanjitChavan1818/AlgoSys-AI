@@ -1,0 +1,30 @@
+nodes|What makes a node different from its payload?|A node has identity and links in addition to data. Two nodes holding seven can occupy different positions and lead to different successors.
+memory|Why can an array outperform a linked scan of the same complexity?|Neighboring array slots often arrive in the same cache line. Linked traversal may need an unrelated memory fetch after each dependent pointer read.
+memory|Does a garbage collector prevent every memory leak?|No. A reachable but unused chain remains live. Remove unwanted references and release resources such as files explicitly.
+types|How would you choose a layout for repeated navigation?|A ring supports wraparound. Add backward links when users can reverse direction or when arbitrary known nodes must be removed quickly.
+walk|Can a size field become a liability?|Yes. Every structural path must update it exactly once. Test empty transitions, rejected operations and bulk deletions against an independent traversal.
+insert|Is insertion always constant time?|A known predecessor makes a forward splice constant time. Finding the predecessor of index i takes up to i link traversals.
+insert|How can a sorted insertion preserve arrival order?|Advance through smaller and equal keys and insert before the first strictly greater key.
+delete|How do you delete consecutive targets in one pass?|Keep the last retained predecessor. After removing a node advance only current to the saved successor and test it immediately.
+reverse|Why can recursion be unsafe for a long list?|A pending call can occupy stack space per node. Iterative reversal keeps only a constant number of cursors.
+reverse|What should two reversals preserve?|The original node identities, values, order, head, tail and length. Compare references as well as payloads.
+both|Is backward traversal free in a singly linked chain?|No. Repeated predecessor searches are quadratic. An auxiliary stack takes linear space, or a double layout stores a predecessor permanently.
+splice|What changes for a deque of one element?|Both references point to the only item. Removing either end clears both. The next insertion must initialize both again.
+splice|How would you check a double splice?|For every forward edge verify its return edge, count the same nodes from both ends and check that exposed endpoints terminate correctly.
+dedup|Can sorted deduplication use constant extra space?|Yes. Equal items are adjacent. Keep the first node and repeatedly bypass equal successors before advancing.
+ring|Why test node identity when stopping a circular traversal?|Another node can have the same value as the start. Returning to the same object uniquely marks a complete lap.
+ring|What makes removal of the circular singly linked tail expensive?|The old tail gives access to the head but lacks its own predecessor. Finding the new tail may require almost a full lap.
+double|What are the two boundary invariants for a nonempty double ring?|Tail.next must equal head and head.prev must equal tail. A singleton satisfies both through self-links.
+games|How does a scheduler remove a completed process?|Save its successor, bypass the process, repair any changed endpoints and continue at the successor. Stop scheduling when no process remains.
+games|Can the Josephus survivor be computed without nodes?|Yes. Start at zero for a one-person circle and apply the modular recurrence for increasing sizes. Only one running index is required.
+runners|How can the first middle of an even list be returned?|For a nonempty chain start fast at head.next and slow at head. Move both only while fast and its successor exist.
+cycles|Why does resetting one cursor locate the entry?|At collision the slow travel distance is divisible by the cycle length. Moving both one step at a time for the prefix length brings the meeting cursor and head cursor to entry together.
+cycles|How do you distinguish a self-loop from a terminal node?|A terminal next is null. A self-loop points to the node itself and returns after one step.
+groups|What is the invariant in k-group reversal?|The prefix is finished, the next group has been counted and its exclusive successor is saved. Each reversed edge points toward that successor.
+groups|How would you test palindrome restoration?|Record the original order of node identities, test both a match and an early mismatch, then verify all original next links and endpoints.
+merge|Why is merging attractive for linked lists?|Sequential access suffices and existing nodes can be relinked. A balanced recursive split costs stack space but merging needs only cursors.
+merge|How would a heap merge k lists?|Keep one head per nonempty run in a min heap. Pop the least key, append its node and push its successor. Include a run identifier to break ties.
+order|Why terminate the two partition chains before joining?|An old successor may still point into the opposite partition and create a cycle. Detach each node as it moves.
+shared|How do unequal-length chains meet without measuring them?|Switching heads at null makes each pointer traverse both private prefixes. Equal accumulated distance aligns their shared suffix.
+shared|How would you verify a deep random-pointer copy?|Compare values and destination indices, ensure no clone identity belongs to the original chain and mutate a clone to check independence.
+cache|What breaks if an LRU hit is copied instead of moved?|The old node remains in the eviction order. Duplicate entries can evict the wrong key and invalidate the map. Detach and relink the existing node.

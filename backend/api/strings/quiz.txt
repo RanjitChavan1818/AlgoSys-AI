@@ -1,0 +1,95 @@
+index|Why can Java and Python disagree about emoji length?|They count different units|Python ignores emoji|Java counts pixels|A supplementary code point occupies a UTF-16 pair.
+index|How many bytes does a C string storing cat need at minimum?|4|3|2|Three letters need a trailing zero byte.
+index|What is ASCII A in decimal?|65|97|48|Uppercase A begins at 65 and lowercase a at 97.
+index|Which expression safely selects the last Python character for nonempty s?|s[-1]|s[len(s)]|s[1]|Negative one counts back from the end.
+walk|Why cache strlen during traversal?|It may rescan the entire array|It changes the bytes|It counts words|A repeated linear scan inside a linear loop can cost quadratic time.
+walk|What is the final valid index for n positive units?|n−1|n|n+1|Indexing starts at zero.
+walk|What should a consonant counter check before excluding vowels?|The symbol is a letter|The symbol is numeric|The symbol is uppercase|Punctuation is also outside the vowel set.
+slice|What does Python find return on failure?|−1|0|None|Zero is a valid start.
+slice|How many units are copied by s[2:6] for length ten?|4|5|6|The end is excluded.
+slice|Which C++ call extracts positions 3 through 5 inclusive?|s.substr(3,3)|s.substr(3,6)|s.substr(3,5)|The second argument counts units.
+reverse|Which word sorts first in ASCII order?|Zoo|ant|zoo|Uppercase Z precedes lowercase a.
+reverse|Which comparison checks Java String contents?|a.equals(b)|a == b|a.length() == b.length()|Equal contents need not share an object.
+reverse|Which part determines order when one word is a proper prefix?|The shorter length wins|The final letter wins|They are equal|The shared positions cannot decide the order.
+concat|Why use a Java StringBuilder for many fragments?|It can reuse a growing buffer|It sorts the fragments|It converts everything to ASCII|Appending avoids rebuilding every immutable prefix.
+concat|Which Python conversion discards leading zeros?|int("007")|str("007")|"007".strip()|A numeric value stores magnitude.
+concat|What separates items in "-".join(parts)?|One hyphen|A comma|An automatic space|The receiver is inserted between elements.
+concat|Which split collapses adjacent whitespace in Python?|s.split()|s.split(" ")|s.split(",")|Default splitting recognizes whitespace runs.
+edit|Why can a Python alias retain the original text after replacement?|Replacement returns a value|Aliases always copy bytes|Replacement modifies both names|The original string is immutable.
+edit|Which operation removes only surrounding whitespace?|strip|upper|find|Internal spaces are preserved.
+edit|Which object permits an indexed write?|C++ std::string|Java String|Python str|C++ exposes mutable character references.
+index!Predict|Python prints ord("B") - ord("A"). What appears?|1|2|65|The ASCII letters are adjacent.
+walk!Predict|What does print(len("a b")) display?|3|2|4|The space is a character.
+slice!Predict|What does print("planet"[1:4]) display?|lan|lane|pla|Indices 1, 2 and 3 are included.
+reverse!Predict|What does print("abc"[::-1]) display?|cba|abc|bac|The step visits indices 2, 1, 0.
+concat!Predict|What does print(f"{7:03d}") display?|007|7|700|The width is three with left zero padding.
+pal|What permits stopping at the first mirror mismatch?|Every mirrored pair must agree|The rest is sorted|Only the center matters|One unequal pair disproves symmetry.
+pal|How should a phrase scan handle punctuation on the right alone?|Move only right inward|Move both inward|Reject immediately|Keep the valid left character for comparison.
+pal|Which operation preserves spelling while reversing word order?|Reverse the token list|Reverse every character|Sort the words|Tokens stay intact.
+anagram|Why are sets insufficient for anagrams?|They discard multiplicity|They require sorted input|They retain positions|aab and abb have identical sets.
+anagram|Which grouping key works for lowercase anagrams?|Tuple of 26 counts|First character|Length alone|Each position records one letter multiplicity.
+anagram|Why enforce a reverse substitution map?|Prevent two sources sharing a target|Reduce input length|Allow missing letters|A bijection requires injectivity.
+anagram|What is the cost of sorting one general n-letter signature by comparison in the worst case with mergesort?|Θ(n log n)|Θ(1)|Θ(n³)|Each merge level visits n items.
+freq|How do you select the earliest unique index after counting?|Scan original order|Sort by character|Read the largest count|Original positions decide ties.
+freq|What data suffices for duplicate membership?|A set|A single total|A running average|A set records which symbols appeared.
+freq|Why can run encoding expand text?|Singletons also need counts|Runs are sorted|All counts are zero|ab becomes a1b1.
+freq|Which representation scales with observed keys in a sparse alphabet?|Hash map|Full Unicode array|Single bit|Only encountered symbols allocate entries.
+subs|What distinguishes a substring from a general subsequence?|Contiguity|Alphabet size|Unique characters|A substring cannot skip positions.
+subs|Why take the earliest feasible subsequence match?|It leaves the longest remaining suffix|It sorts the source|It forces adjacency|An earlier choice can emulate any later match.
+subs|How many nonempty intervals exist in length n?|n(n+1)/2|2ⁿ|n²+n|Sum the possible lengths at each start.
+subs|What bounds a common prefix length?|Shortest word length|Longest word length only|Total characters squared|Every word must contain the prefix.
+subs|What additional check is essential for rotation by doubling?|Equal lengths|Different initial letters|Distinct characters|A short fragment can also occur in doubled text.
+fixed|Which index leaves a full width k window when r enters?|r−k|r−k+1|r+1|The old left edge is k positions behind r.
+fixed|Why erase zero-count keys before dictionary equality?|Absent keys differ from present zeros|It sorts the dictionary|It increases every count|A stale key can reject a valid match.
+fixed|How many full width k windows fit when 1 ≤ k ≤ n?|n−k+1|n−k|n+k|Both endpoint starts are legal.
+variable|When should a minimum-cover scan contract?|While all copies are covered|Only when empty|Before ever expanding|Contraction searches for a shorter valid span.
+variable|How many replacements make a window uniform at minimum?|Length minus maximum count|Number of distinct keys|Minimum count always|Keep the most frequent symbol.
+variable|Why is a nested shrinking loop often linear overall?|Left moves at most n times|The window always has size one|Hashing removes the loop|Each position leaves once.
+unique|Why use max when updating the left boundary?|Old repeats may be outside the window|To shrink every step|To reorder symbols|An earlier occurrence cannot move left backward.
+unique|What does a last-seen map store?|Most recent index per symbol|Only total counts|Every substring|The previous index determines the boundary jump.
+unique|When is the distinct-window best updated?|After resolving a repeat|Before checking membership|Only after a mismatch|Only valid windows may compete.
+pal!Dry run|After matching the outer pair in radar which indices are next?|1 and 3|0 and 3|2 and 2|Both boundaries move inward once.
+anagram!Dry run|Add aab then subtract ab. What is the a balance?|1|0|2|Two additions and one subtraction leave one.
+freq!Dry run|Which symbol repeats first while scanning abba?|b|a|None|Index 2 is the first repeated event.
+freq!Dry run|Stable deduplication of cacao yields what?|cao|aco|ca|Keep positions 0, 1 and 4.
+subs!Dry run|Which source positions greedily match ac in abac?|0 and 3|2 and 3|0 and 2|Take the first a and the only c.
+subs!Dry run|How many positional subsequences including empty does abc generate?|8|6|7|Three independent binary choices give eight.
+fixed!Dry run|After sliding abc one place in abcd what remains?|bcd|abc|acd|Remove a and add d.
+variable!Dry run|Does ABBA fit a single replacement budget for uniformity?|No, two needed|Yes, one needed|Yes, already uniform|The maximum count is two of four.
+unique!Dry run|At the final a of abba what is left after the jump rule?|2|1|3|The earlier b already forced left to 2.
+unique!Dry run|What best distinct length is reached in dvdf?|3|2|4|vdf survives after the repeated d.
+naive|Where can a nonempty length m pattern last start in length n ≥ m?|n−m|n−m+1|n−1 always|Exactly m positions must remain.
+naive|Why move one step after a match?|Preserve overlaps|Avoid comparing any text twice|Skip all borders|A later occurrence may share characters.
+lps|What makes a border proper?|It excludes the whole segment|It must have odd length|It must be unique in the text|A shorter prefix also ends the segment.
+lps|Which value shortens a positive matched length j?|LPS[j−1]|LPS[j]|j+1|The last matched index is j−1.
+lps|When does a shorter candidate period p tile length n?|n modulo p is zero|n is odd|p is prime|The final block must be complete.
+kmp|What stays fixed during KMP fallback before retrying a mismatch?|Text cursor|Matched length|Entire alignment|The same text unit may extend a shorter border.
+kmp|Why retain a border after reporting a match?|The next match may overlap|The text must rewind|The pattern changes|A matched suffix is already a prefix.
+kmp|What does the last border of s#reverse(s) identify with a fresh separator?|Longest palindromic prefix length|Number of distinct symbols|Longest common subsequence|The prefix equals its own reversal.
+hash|Why verify equal hashes?|Distinct windows can collide|Equal strings always hash differently|Moduli preserve every digit|A finite residue range can merge inputs.
+hash|Which factor weights the outgoing digit in a width m polynomial hash?|B^(m−1)|B^m|mB|The leading digit has m−1 following digits.
+hash|Which operation shifts remaining digits before appending?|Multiply by base|Divide by length|Sort the digits|Base multiplication opens the low position.
+z|What does Z[i] compare against?|The full prefix|The reversed suffix|The previous character only|It measures a prefix beginning at i.
+z|Why cap a copied Z value at r−i?|Evidence stops at the box end|Every match ends at i|The prefix is empty|Further positions require comparison.
+z|Why choose a fresh separator in Z search?|Prevent crossing the pattern boundary|Sort the text|Eliminate overlaps|The separator bounds prefix matches.
+center|Which centers cover even palindromes?|Gaps|Letters alone|Endpoints alone|An even palindrome has no single middle letter.
+center|What does Manacher mirror for reuse?|A palindrome radius|A hash bucket|An edit cost|Symmetry supplies a bounded initial radius.
+center|Why count every successful center expansion?|Each gives a distinct interval|All spans have odd length|Centers never share symbols|Each interval has exactly one center and radius.
+trie|Why mark terminal nodes?|A path may represent only a prefix|All nodes are leaves|Words are stored backward|A stored word can also prefix another.
+trie|What is sorted in a suffix array?|Starts ordered by suffix text|Letters by frequency|Word lengths|Each index names a complete suffix.
+trie|Why prefix a payload with length?|It may contain the delimiter|It prevents all corruption|It guarantees compression|A decoder consumes a known number of units.
+trie|How do permutations avoid duplicate branches for repeated letters?|Choose each available symbol once per depth|Forbid repeated positions globally|Sort only the final result|Identical choices lead to identical subtrees.
+dp|Which transition follows a mismatch for common substring length ending here?|Reset to zero|Take the largest neighbor|Add one|A contiguous match cannot bridge a mismatch.
+dp|How many insertions transform empty text to length j?|j|0|j−1|Each insertion adds one symbol.
+dp|Which pair gives palindromic subsequence length via LCS?|Word and its reverse|Word and its uppercase|Word and empty text|Reversing supplies the mirrored order.
+dp|Which LCS neighbors compete on unequal symbols?|Top and left|Only diagonal|Only the first row|Drop one unmatched final symbol.
+naive!Analysis|Repeated a text versus a pattern ending in b after many a symbols can cause which direct search bound?|O(nm)|O(log n)|O(m) independent of n|Many alignments compare almost the full pattern.
+lps!Analysis|Why is border construction linear despite retries?|Decreases are bounded by prior increases|There are no mismatches|All borders have length one|Each extension adds at most one.
+kmp!Analysis|How much pattern storage does KMP need for length m excluding output?|O(m)|O(nm)|O(1) for every m|One fallback entry per pattern position suffices.
+hash!Analysis|What if every candidate needs full verification?|Worst case O(nm)|Always constant time|Always logarithmic|Each of many windows may need m checks.
+z!Analysis|What limits successful Z extensions beyond known coverage?|Right edge advances at most n times|Only one box exists|All prefixes are different|Newly covered positions pay once.
+center!Analysis|How many palindrome intervals occur in aaaa?|10|4|16|All four singletons, three pairs, two triples and one full span qualify.
+center!Analysis|Which algorithm guarantees linear time for all palindrome radii?|Manacher|Independent center expansion|All slices plus reversal|Mirroring amortizes extension work.
+trie!Analysis|What is expected prefix traversal time for p letters with hash children before listing results?|O(p)|O(p²)|O(number of stored words) always|Follow one edge per query letter.
+dp!Analysis|What storage suffices for LCS length with shorter width m?|O(m)|O(1) for arbitrary m|O(2^m) required|Only current and preceding rows are needed.
+dp!Analysis|How many interior cells compare lengths 4 and 6 in edit distance?|24|35|10|Four times six excludes the initialization borders.

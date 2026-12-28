@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ title }}</title></head>
+<body style="margin:0;background:#090d1b;color:#eef2ff;font:16px/1.6 Arial,sans-serif">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#090d1b"><tr><td align="center" style="padding:32px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#141b30" style="max-width:540px;border:1px solid #303953;border-radius:20px;border-top:4px solid #906aff">
+<tr><td style="padding:28px;color:#eef2ff;font-family:Arial,sans-serif">
+<div style="font-size:21px;font-weight:bold"><span style="color:#a78bfa">⬡</span> Algosys <span style="color:#55def5">AI</span></div>
+<h1 style="font-size:25px;line-height:1.25;margin:26px 0 20px">{{ title }}</h1>
+<p>{{ greeting }}</p><p>{{ intro }}</p>
+{% if code %}<div style="margin:24px 0;background:#090e20;padding:18px 0;border:1px solid #514480;border-radius:12px;text-align:center;font:bold 32px monospace;letter-spacing:5px;color:#6beaff">{{ code }}</div>
+<p style="color:#ddd4ff">{{ warning }}</p>{% endif %}
+<p style="color:#c0cbe0;font-size:14px">{{ note }}</p>
+<p style="margin:28px 0 0;padding-top:18px;border-top:1px solid #303953;font-size:13px;color:#a6b3cd">{{ tagline }}</p>
+</td></tr></table></td></tr></table></body></html>

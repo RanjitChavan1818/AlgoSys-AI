@@ -1,0 +1,45 @@
+top|Which item leaves a stack first?|Newest|Oldest|Smallest|LIFO exposes the last pushed item.
+top|What is top for an empty zero-based stack?|−1|0|1|No slot is occupied.
+top|What does peek change?|Nothing|The size|The bottom|It reads without removing.
+top|Push 2 then 9 and pop once. What remains?|2|9|Empty|Nine leaves first.
+top|Which expression gives size with a last-used top index?|top+1|top−1|top|Index zero already represents one item.
+bounds|When is a capacity four stack full?|top=3|top=4|top=2|Four positions run from zero through three.
+bounds|Which action underflows?|Pop on empty|Push on empty|Peek on full|No item can be returned from an empty stack.
+bounds|What must a rejected push preserve?|Contents and size|Only capacity|Only bottom|Failure must leave existing items intact.
+bounds|What can make one dynamic push linear?|Buffer growth|Testing size|Reading top|Resizing may copy all existing keys.
+bounds|What is the state of a zero-capacity stack?|Empty and full|Neither|Full only|Size equals both zero and capacity.
+frames|Which linked endpoint allows cheap stack operations?|Head|Tail without predecessor|Middle|Prepending and removing head need no search.
+frames|Which Python list pair implements LIFO?|append and pop|append and pop(0)|sort and reverse|Both operations touch the same end.
+frames|What remains suspended during a nested call?|Caller frame|Only the global variable|The input file|The return point must survive the callee.
+frames|What should a new edit do after undo in linear history?|Clear redo|Clear undo|Reverse all edits|The earlier future is no longer on the active branch.
+frames|Which C++ call reads a stack value before pop?|top()|front()|erase()|Pop removes without returning the value.
+expressions|Which structure tracks unmatched opening brackets?|Stack|Priority queue|Counter alone|Nested closers must match the most recent opener.
+expressions|What is postfix for A+B*C?|ABC*+|AB+C*|+A*BC|Multiplication reduces before addition.
+expressions|What is prefix for (A+B)*C?|*+ABC|AB+C*|+A*BC|The outer multiplication comes first.
+expressions|What is the result of postfix 7 2 −?|5|−5|9|The first pop is the right operand.
+expressions|How should equal left-associative operators be handled?|Reduce the earlier one|Always delay|Discard both|Left grouping evaluates the earlier operator first.
+monotone|What resolves a next strictly greater query?|First larger arrival|Any equal arrival|Smallest later value|Scan order gives the closest qualifying position.
+monotone|Why store indices for daily temperatures?|Compute waiting days|Sort temperatures|Remove ties automatically|Subtract the earlier day from the warmer day.
+monotone|What stops a stock span?|Previous strictly higher price|Previous equal price|Any lower price|Equal prices are included.
+monotone|What bounds total successful pops?|Number of pushes|Square of height|Number of distinct values only|Each stored index leaves once.
+monotone|After popping a histogram bar with new top 1 at index 5, what is the width?|3|4|5|Positions two through four fit.
+patterns|Why keep a prefix minimum with every key?|Restore it on pop|Sort the stack|Prevent overflow|The preceding pair remembers the previous minimum.
+patterns|When does a two-stack queue transfer keys?|When output is empty and a read is needed|After every push|Only at capacity|Existing output items must leave first.
+patterns|Which adjacent asteroid signs can collide scanning left to right?|Positive then negative|Negative then positive|Both positive|Only opposing inward velocities meet.
+patterns|Which state is saved before decoding a nested repeat?|Outer prefix and count|Only the last letter|Final length only|Both context and repetition count are needed on return.
+patterns|What does explicit backtracking restore?|Prior choice and next alternative|Only the final answer|Sorted input|Undoing one branch permits another attempt.
+top?|How can a stack reverse a sequence?|Push in arrival order and emit by repeated pop. Each item leaves in the reverse order of its insertion.
+top?|Can two stacks share one array?|Grow them inward from opposite ends. They overflow when no free slot separates the tops.
+bounds?|Why grow geometrically?|Copying capacities 1,2,4 and so on costs a geometric sum proportional to the number of pushes.
+bounds?|How can a pop signal failure if −1 is valid data?|Use a separate status, exception or optional result so a legitimate −1 remains distinguishable.
+bounds?|Why clear a removed reference?|A stale array slot can keep an otherwise unreachable object alive.
+frames?|How does recursion differ from an explicit stack?|Runtime frames preserve locals and control flow automatically. An explicit stack stores only the state you choose and avoids deep interpreter calls.
+frames?|How does browser forward navigation work?|Move the current page to the back stack and pop the next page from the forward stack. A fresh navigation clears the forward stack.
+expressions?|Why is a count insufficient for mixed brackets?|The string ([)] has matching counts but closes in the wrong order. A stack remembers the expected closer.
+expressions?|How can one reduction generate both prefix and postfix?|Build a temporary operator node from two popped operands. Emit preorder for prefix and postorder for postfix.
+expressions?|How do you reject a malformed postfix sequence?|Require two operands before each binary reduction and exactly one result when tokens end.
+monotone?|Can a linear scan contain a nested while loop?|Yes. Charge each successful pop to its unique earlier push. Failed tests add at most one per arrival.
+monotone?|Why flush a histogram stack?|An increasing suffix has no smaller real bar to its right. A final synthetic boundary closes those intervals.
+monotone?|Why keep equal values for strict next greater?|An equal arrival is not a valid answer and both positions may be resolved by a later larger value.
+patterns?|How do duplicate minima survive an undo?|Store a prefix minimum for every entry or keep minimum counts. Removing one tied copy then preserves the other.
+patterns?|What is the worst cost of one dequeue using stacks?|A single transfer can move all n items. Across a sequence each item transfers only once, giving amortized constant work.

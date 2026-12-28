@@ -1,0 +1,80 @@
+nodes|Which reference locates the first node?|head|tail.next always|size|Traversal begins at the head.
+nodes|What is the next link of a linear singleton?|Null|Its own head|Its value|There is no successor.
+nodes|Which change makes repeated linear appends efficient?|Keep a tail|Count from head each time|Sort after each append|The final node is immediately available.
+nodes!|Create A, then B, then set A.next=B. Starting at A, how many nodes are reachable?|2|1|0|The first edge reaches B and B ends the walk.
+memory|Why is arbitrary linked indexing usually linear?|Links must be followed|Each item is sorted|References are integers|There is no fixed displacement to the ith allocation.
+memory|What makes an owning C allocation leak?|Losing the final owning pointer before release|Reading the size|Assigning a local alias|The allocation can no longer be released through an owner.
+memory|Which expression represents an absent Python reference?|None|nullptr|undefined|Python uses the singleton None.
+memory!|A packed array starts at address 100 with four-byte slots. Where is slot 3?|112|103|116|Add three slot widths to the base.
+types|What closes a circular singly linked list?|tail.next = head|head.next = tail always|tail.next = null|The last edge returns to the first node.
+types|Which layout permits one-step movement to a predecessor?|Doubly linked|Singly linked with only head|Unsorted forward chain|The prev field records the predecessor.
+types|What must an independent copy allocate?|Fresh nodes|Only a head alias|One shared tail|Changing the clone must leave original nodes untouched.
+types!|A and B both refer to one node. A changes its value to 9. What does B read?|9|The old value|Null|An alias observes the same object.
+walk|Which operation is constant time with a maintained size?|Length lookup|Search by value|Access arbitrary index|Structural edits keep the count current.
+walk|Which minimum initialization works for every nonempty integer list?|First value|Always zero|Always minus one|A real element avoids artificial minima.
+walk|What should a payload update preserve?|Node links|Only the tail value|No references|Updating data need not alter topology.
+walk!|Search 7 in 4 → 7 → 7. Which first index is returned?|1|2|0|The second node is the first match.
+insert|Which insertion index is valid at length n?|n|n+1|−1|The gap after the last node is allowed.
+insert|Which assignment protects a suffix before a splice?|new.next = left.next|left.next = new first|new.next = new|The original successor must remain reachable.
+insert|Where does stable sorted insertion put a new tie?|After earlier equals|Before every equal|At the head always|Equal arrivals retain their temporal order.
+insert!|Insert 8 at position 1 in 2 → 5. Which edge leaves 8?|8 → 5|8 → 2|8 → null|The old occupant of index one becomes the successor.
+delete|Why keep the same predecessor after erasing a match?|The next item could also match|To repeat the removed node|To move the tail forward|The last retained node has not changed.
+delete|Which operation usually needs a predecessor scan even with a singly linked tail?|Delete last|Append|Prepend|The tail has no backward reference.
+delete|What changes when the last remaining node is deleted?|Both endpoints become null|Only head becomes null|Tail points to itself|An empty chain has no reachable endpoint.
+delete!|Remove all 2s from 2 → 2 → 5 → 2. What remains?|5|2 → 5|Empty|All three matching nodes are bypassed.
+reverse|Which pointer protects the unprocessed suffix?|Saved successor|Previous only|Tail only|The current next field is about to change.
+reverse|Which node becomes the tail after complete reversal?|Old head|Old tail always|Original second node|The first redirected edge terminates the new chain.
+reverse|Which resource can recursive reversal exhaust?|Call stack|Array capacity|File descriptors|Each pending call can occupy a frame.
+reverse!|After reversing the first two links of A → B → C, which node is current?|C|A|B|The reversed prefix is B → A and C is still unseen.
+both|Which link must point back when A.next is B?|B.prev|A.prev|B.next|The reverse edge must undo the forward step.
+both|What is the linear head predecessor?|Null|Tail|Head always|There is no earlier node.
+both|Which search can start at tail to stop early?|Last occurrence|First occurrence in forward order always|Minimum value in unsorted data|Walking backward encounters the last match first.
+both!|In A ↔ B ↔ C, move twice backward from C. Where are you?|A|B|Null|The first step reaches B and the second reaches A.
+splice|How many existing interior neighbors must reference a newly inserted double node?|2|1|0|The left next and right prev must both be repaired.
+splice|What supports constant-time deletion of a known internal double node?|Direct previous and next links|Its payload alone|A sorted flag|Both affected neighbors are available.
+splice|Which operation changes head when performed on a nonempty deque?|Push front|Read back|Append back|The new first item becomes the entry point.
+splice!|Delete B from A ↔ B ↔ C. What is C.prev?|A|B|Null|The surviving left neighbor is A.
+dedup|Which cursor follows the original successor after exchanging prev and next?|The new prev|The new next|Head always|The swapped field now holds the old next.
+dedup|When can adjacent comparisons remove every duplicate?|Sorted input|Any unsorted input|Only circular input|Sorted equal values are contiguous.
+dedup|What extra structure avoids repeated full scans on unsorted input?|Seen set|Single boolean|Tail pointer alone|Remember all values already retained.
+dedup!|Keep first occurrences of 4,2,4,1. What is the backward traversal?|1 2 4|4 2 1|1 4 2|Forward survivors are 4,2,1.
+ring|What identifies completion of a lap without a size counter?|Return to the starting node after moving|Repeated value|Any non-null next|Only node identity uniquely marks the start.
+ring|Which link changes when a new head is installed in a nonempty ring?|Old tail.next|Every data field|All middle links|The closing edge must reach the new head.
+ring|Which reference alone gives both ends of a nonempty singly linked ring?|Tail|Any payload|Size|Tail.next is the head.
+ring!|Starting at A in A → B → C → A, where do four next steps finish?|B|A|C|Three links return to A and the next reaches B.
+double|Where does head.prev lead in a nonempty double ring?|Tail|Null|Second node always|Backward traversal wraps across the boundary.
+double|What does a singleton double ring store in both links?|Itself|Null|Two new nodes|Either direction returns to the only participant.
+double|What is the safe first check before removing a circular node?|Whether the list is empty|Whether all values differ|Whether values are sorted|An empty ring has no victim.
+double!|Remove head A from the double ring A,B,C. What is the new head predecessor?|C|A|B|C now closes the ring to B.
+games|What does a round-robin cursor do after a time slice?|Advance to the next participant|Restart at head every time|Remove all participants|Eligible tasks receive successive turns.
+games|How many advances select the kth item when current counts as one?|k−1|k|k+1|The first count needs no advance.
+games|What does the Josephus recurrence alone compute?|Survivor index|Full removal sequence|Every link assignment|It maps the smaller survivor back to the original circle.
+games!|For A,B,C,D and k=2, who is removed after B?|D|C|A|Restart at C and count D second.
+runners|Which pace pair yields a middle node?|One and two links|Two and two links|One and zero links|The slower cursor travels roughly half the distance.
+runners|What is the correct separation for nth from end when lead stops at null?|n links|n+1 always|Zero|Exactly n nodes remain at follower.
+runners|Why add a dummy node before removing a suffix-relative position?|To supply a predecessor for head|To sort the chain|To avoid all traversal|Head deletion becomes a normal bypass.
+runners!|Which second middle is found in 1 → 2 → 3 → 4?|3|2|4|Slow moves twice before fast becomes null.
+cycles|Why compare identities in cycle detection?|Duplicate values can occur without a cycle|Values are always unique|Pointers are sorted|A collision means both cursors name the same node.
+cycles|How much does the relative gap change per Floyd iteration inside a cycle?|One modulo cycle length|Zero always|Two complete laps|Fast travels one extra edge per step.
+cycles|Which link should be cleared for safe cycle repair?|Cycle predecessor.next|Entry.next always|Head.next always|Cut the edge that returns to entry so every node remains reachable.
+cycles!|A → B → C → D → B has what cycle length?|3|4|2|B,C,D repeat while A is outside.
+groups|What must be verified before reversing a complete group?|At least k remaining nodes|All values are different|Even total length|A short suffix is preserved.
+groups|Which k swaps adjacent pairs?|2|1|3|Each full two-node group is reversed.
+groups|How do you preserve an input after a half-reversal palindrome test?|Reverse the changed half again|Discard the tail|Rotate one step|Undo the temporary changes even on a mismatch.
+groups!|Reverse groups of three in 1 2 3 4 5. What results?|3 2 1 4 5|3 2 1 5 4|5 4 3 2 1|The final two nodes form an incomplete group.
+merge|Which head wins a stable equality across left and right runs?|Left|Right|Neither|Left records originally appeared earlier.
+merge|Why cut the midpoint edge before recursion?|Ensure disjoint shorter inputs|Force equal lengths|Remove a duplicate|The original left chain must stop before the right half.
+merge|How many rounds merge eight lists pairwise?|3|7|8|Eight becomes four then two then one.
+merge!|Merge 1 → 5 and 2 → 4. Which value is linked third?|4|5|2|After 1 and 2 the remaining heads are 5 and 4.
+order|Why reduce rotation by length?|A whole lap restores the same order|To remove duplicates|To make the list sorted|Only the remainder changes the starting point.
+order|How does a stable partition preserve internal order?|Append to two tails|Prepend every node|Sort by value|Appending retains encounter order.
+order|What determines the odd-even node grouping?|One-based position|Numeric parity|Pointer address|Odd positions precede even positions regardless of data.
+order!|Rotate 1 2 3 4 right by six. Which value is first?|3|1|4|Six modulo four gives two right steps.
+shared|Which relationship proves intersection?|Shared node identity|Equal suffix values|Equal list lengths|Only the same object creates a common path.
+shared|What maps an old random link to a new destination?|Original-to-clone map|A set of payloads|Only a node count|Each original identity has one corresponding clone.
+shared|Why continue digit addition after both lists end?|A carry can remain|To reverse every input|To discard zeros|The sum may need one more digit.
+shared!|Add reversed digits [9,9] and [1]. Which output is correct?|0 0 1|1 0 0|0 1|Ninety-nine plus one yields one hundred.
+cache|Which pending edge is pushed first for child-first stack flattening?|Next sibling|Child|Previous node|The last pushed child is processed first.
+cache|When is deletion by successor copying impossible?|The supplied node is tail|The list contains duplicates|The node is first with a successor|A tail has no successor to copy.
+cache|What makes LRU lookup and movement expected constant time?|A hash map and doubly linked nodes|A singly linked scan|A sorted array alone|Lookup finds the node and links allow direct removal.
+cache!|Capacity two, requests 1 2 1 3. Which key is evicted?|2|1|3|The second request for 1 makes 2 least recent.

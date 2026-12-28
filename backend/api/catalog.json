@@ -1,0 +1,915 @@
+{
+  "topics": [
+    {
+      "id": "fundamentals",
+      "name": "Programming Fundamentals",
+      "description": "Variables, loops, functions and how to reason about running time.",
+      "difficulty": "Easy",
+      "questions": 18,
+      "progress": 100,
+      "xpReward": 150,
+      "locked": false,
+      "timeComplexity": "O(n) for a single loop",
+      "spaceComplexity": "O(1)",
+      "related": [
+        "Big-O notation",
+        "Recursion"
+      ],
+      "stage": 1,
+      "example": "Summing [3, 1, 4] visits each item once: 3 → 4 → 8. Three items, three steps: O(n).",
+      "practiceIds": [],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "Every algorithm is built from three ideas: sequence, selection (if/else) and iteration (loops). Big-O describes how the work grows as input grows."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def total(nums):\n    s = 0\n    for x in nums:   # runs n times\n        s += x\n    return s"
+        }
+      ]
+    },
+    {
+      "id": "arrays",
+      "name": "Arrays",
+      "description": "Build array skills from indexing and rotation to range queries, sliding windows, matrices and interview algorithms.",
+      "difficulty": "Easy",
+      "questions": 32,
+      "progress": 85,
+      "xpReward": 200,
+      "locked": false,
+      "timeComplexity": "O(1) access, O(n) insert",
+      "spaceComplexity": "O(n)",
+      "related": [
+        "Prefix sum",
+        "Kadane's algorithm",
+        "Two pointers"
+      ],
+      "stage": 2,
+      "example": "prefix_sums([2, 5, 1]) → [0, 2, 7, 8]. Sum of a[1..2] = 8 − 2 = 6.",
+      "practiceIds": [
+        "two-sum",
+        "max-subarray"
+      ],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "An array stores items side by side, so reading index i is instant. Inserting in the middle shifts everything after it."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def prefix_sums(a):\n    out = [0]\n    for x in a:\n        out.append(out[-1] + x)\n    return out"
+        }
+      ]
+    },
+    {
+      "id": "strings",
+      "name": "Strings",
+      "description": "Explore text, string operations and pattern matching from character access to KMP.",
+      "difficulty": "Easy",
+      "questions": 26,
+      "progress": 60,
+      "xpReward": 200,
+      "locked": false,
+      "timeComplexity": "O(n)",
+      "spaceComplexity": "O(k) for k distinct chars",
+      "related": [
+        "Sliding window",
+        "KMP",
+        "Anagram check"
+      ],
+      "stage": 3,
+      "example": "\"listen\" and \"silent\" have identical letter counts, so they are anagrams.",
+      "practiceIds": [
+        "valid-anagram",
+        "longest-substring"
+      ],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "Treat a string as an array of characters. Many problems become counting problems with a frequency map."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def is_anagram(a, b):\n    from collections import Counter\n    return Counter(a) == Counter(b)"
+        }
+      ]
+    },
+    {
+      "id": "searching",
+      "name": "Searching",
+      "description": "Linear scans and halving the search space with binary search.",
+      "difficulty": "Easy",
+      "questions": 20,
+      "progress": 45,
+      "xpReward": 220,
+      "locked": false,
+      "timeComplexity": "O(log n) binary search",
+      "spaceComplexity": "O(1)",
+      "related": [
+        "Linear search",
+        "Binary search",
+        "Search on answer"
+      ],
+      "stage": 4,
+      "example": "Finding 7 in [1,3,5,7,9]: mid=5 → go right, mid=7 → found in 2 steps.",
+      "practiceIds": [
+        "binary-search"
+      ],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "If data is sorted, compare with the middle element and throw away half the range each step."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def binary_search(a, t):\n    lo, hi = 0, len(a) - 1\n    while lo <= hi:\n        mid = (lo + hi) // 2\n        if a[mid] == t: return mid\n        if a[mid] < t: lo = mid + 1\n        else: hi = mid - 1\n    return -1"
+        }
+      ]
+    },
+    {
+      "id": "sorting",
+      "name": "Sorting",
+      "description": "Bubble, selection, insertion, merge and quick sort.",
+      "difficulty": "Medium",
+      "questions": 24,
+      "progress": 30,
+      "xpReward": 260,
+      "locked": false,
+      "timeComplexity": "O(n log n) merge/quick",
+      "spaceComplexity": "O(n) merge, O(log n) quick",
+      "related": [
+        "Merge sort",
+        "Quick sort",
+        "Counting sort"
+      ],
+      "stage": 5,
+      "example": "Insertion sort on [4,2,3]: insert 2 → [2,4,3], insert 3 → [2,3,4].",
+      "practiceIds": [
+        "sort-colors"
+      ],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "Simple sorts compare neighbours repeatedly (O(n²)). Divide-and-conquer sorts split the array and merge results (O(n log n))."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def insertion_sort(a):\n    for i in range(1, len(a)):\n        key, j = a[i], i - 1\n        while j >= 0 and a[j] > key:\n            a[j + 1] = a[j]; j -= 1\n        a[j + 1] = key\n    return a"
+        }
+      ]
+    },
+    {
+      "id": "linked-lists",
+      "name": "Linked Lists",
+      "description": "Nodes and pointers, reversal, fast & slow runners.",
+      "difficulty": "Medium",
+      "questions": 22,
+      "progress": 10,
+      "xpReward": 280,
+      "locked": false,
+      "timeComplexity": "O(n) traversal",
+      "spaceComplexity": "O(1) extra",
+      "related": [
+        "Floyd's cycle detection",
+        "Reversal",
+        "Merge two lists"
+      ],
+      "stage": 6,
+      "example": "1 → 2 → 3 becomes 3 → 2 → 1 by flipping each arrow once.",
+      "practiceIds": [
+        "reverse-list"
+      ],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "Each node points to the next. You can't jump to index i, but inserting after a known node is O(1)."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def reverse(head):\n    prev = None\n    while head:\n        head.next, prev, head = prev, head, head.next\n    return prev"
+        }
+      ]
+    },
+    {
+      "id": "stack",
+      "name": "Stack",
+      "description": "Last-in first-out, bracket matching and monotonic stacks.",
+      "difficulty": "Medium",
+      "questions": 16,
+      "progress": 0,
+      "xpReward": 240,
+      "locked": false,
+      "timeComplexity": "O(1) push/pop",
+      "spaceComplexity": "O(n)",
+      "related": [
+        "Monotonic stack",
+        "Expression evaluation"
+      ],
+      "stage": 7,
+      "example": "\"([])\" pushes ( and [, then pops them in reverse: valid.",
+      "practiceIds": [
+        "valid-parentheses"
+      ],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "A stack only touches its top. It naturally remembers the most recent unfinished thing."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def valid(s):\n    pairs, st = {')':'(', ']':'[', '}':'{'}, []\n    for c in s:\n        if c in pairs:\n            if not st or st.pop() != pairs[c]: return False\n        else: st.append(c)\n    return not st"
+        }
+      ]
+    },
+    {
+      "id": "queue",
+      "name": "Queue",
+      "description": "First-in first-out, deques and BFS foundations.",
+      "difficulty": "Medium",
+      "questions": 14,
+      "progress": 0,
+      "xpReward": 240,
+      "locked": true,
+      "timeComplexity": "O(1) enqueue/dequeue",
+      "spaceComplexity": "O(n)",
+      "related": [
+        "Deque",
+        "Sliding window maximum",
+        "BFS"
+      ],
+      "stage": 8,
+      "example": "Enqueue A, B, C → dequeue gives A first.",
+      "practiceIds": [],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "A queue serves items in arrival order — perfect for processing things level by level."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "from collections import deque\nq = deque([1])\nwhile q:\n    x = q.popleft()\n    # visit x, append neighbours"
+        }
+      ]
+    },
+    {
+      "id": "trees",
+      "name": "Trees",
+      "description": "Binary trees, traversals and binary search trees.",
+      "difficulty": "Medium",
+      "questions": 30,
+      "progress": 0,
+      "xpReward": 320,
+      "locked": true,
+      "timeComplexity": "O(n) traversal, O(log n) balanced BST",
+      "spaceComplexity": "O(h) recursion",
+      "related": [
+        "DFS traversals",
+        "BST",
+        "Lowest common ancestor"
+      ],
+      "stage": 9,
+      "example": "A root with one child that has one child has depth 3.",
+      "practiceIds": [],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "A tree is a hierarchy: each node has children. Most tree problems are solved by asking each child the same question recursively."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def depth(node):\n    if not node: return 0\n    return 1 + max(depth(node.left), depth(node.right))"
+        }
+      ]
+    },
+    {
+      "id": "graphs",
+      "name": "Graphs",
+      "description": "BFS, DFS, shortest paths and topological sort.",
+      "difficulty": "Hard",
+      "questions": 28,
+      "progress": 0,
+      "xpReward": 400,
+      "locked": true,
+      "timeComplexity": "O(V + E)",
+      "spaceComplexity": "O(V)",
+      "related": [
+        "Dijkstra",
+        "Union-Find",
+        "Topological sort"
+      ],
+      "stage": 10,
+      "example": "From A in A–B–C, DFS visits A, B, C.",
+      "practiceIds": [],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "Graphs model connections. Explore them breadth-first for shortest steps, depth-first for reachability."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def dfs(g, u, seen):\n    seen.add(u)\n    for v in g[u]:\n        if v not in seen: dfs(g, v, seen)"
+        }
+      ]
+    },
+    {
+      "id": "hashing",
+      "name": "Hashing",
+      "description": "Hash maps, sets and constant-time lookups.",
+      "difficulty": "Medium",
+      "questions": 18,
+      "progress": 0,
+      "xpReward": 260,
+      "locked": true,
+      "timeComplexity": "O(1) average lookup",
+      "spaceComplexity": "O(n)",
+      "related": [
+        "Two sum",
+        "Frequency counting",
+        "Rolling hash"
+      ],
+      "stage": 11,
+      "example": "Two Sum on [2,7,11], target 9: at 7, 9−7=2 is already seen.",
+      "practiceIds": [],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "A hash function turns a key into a bucket index, so lookups skip scanning."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "seen = {}\nfor i, x in enumerate(nums):\n    if target - x in seen: return [seen[target - x], i]\n    seen[x] = i"
+        }
+      ]
+    },
+    {
+      "id": "dp",
+      "name": "Dynamic Programming",
+      "description": "Overlapping subproblems, memoisation and tabulation.",
+      "difficulty": "Hard",
+      "questions": 34,
+      "progress": 0,
+      "xpReward": 500,
+      "locked": true,
+      "timeComplexity": "O(states × transitions)",
+      "spaceComplexity": "O(states)",
+      "related": [
+        "Knapsack",
+        "LIS",
+        "Edit distance"
+      ],
+      "stage": 12,
+      "example": "Ways to climb 4 stairs (1 or 2 at a time) = 5.",
+      "practiceIds": [],
+      "sections": [
+        {
+          "heading": "Core idea",
+          "body": "Solve each small subproblem once, store the answer, and build bigger answers from it."
+        },
+        {
+          "heading": "In code",
+          "body": "A compact reference implementation you can trace by hand.",
+          "code": "def climb(n):\n    a, b = 1, 1\n    for _ in range(n): a, b = b, a + b\n    return a"
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "core-dsa",
+      "title": "Core DSA Checkpoint",
+      "topic": "Mixed",
+      "minutes": 10,
+      "xp": 80,
+      "questions": [
+        {
+          "id": "1",
+          "topic": "Searching",
+          "question": "What is the worst-case time complexity of binary search on a sorted array of n elements?",
+          "options": [
+            "O(n)",
+            "O(log n)",
+            "O(n log n)",
+            "O(1)"
+          ],
+          "answer": 1,
+          "explanation": "Each comparison halves the remaining range, so at most log₂ n steps are needed."
+        },
+        {
+          "id": "2",
+          "topic": "Stack",
+          "question": "Which data structure is best suited to check balanced parentheses?",
+          "options": [
+            "Queue",
+            "Stack",
+            "Heap",
+            "Hash set"
+          ],
+          "answer": 1,
+          "explanation": "The most recent unmatched opening bracket must close first — last in, first out."
+        },
+        {
+          "id": "3",
+          "topic": "Sorting",
+          "question": "Which sort is stable and runs in O(n log n) in the worst case?",
+          "options": [
+            "Quick sort",
+            "Heap sort",
+            "Merge sort",
+            "Selection sort"
+          ],
+          "answer": 2,
+          "explanation": "Merge sort always splits evenly and keeps equal items in order."
+        },
+        {
+          "id": "4",
+          "topic": "Hashing",
+          "question": "Average time to look up a key in a hash map?",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n²)"
+          ],
+          "answer": 0,
+          "explanation": "A good hash function sends you directly to the right bucket."
+        },
+        {
+          "id": "5",
+          "topic": "Linked Lists",
+          "question": "Detecting a cycle with Floyd's algorithm uses how much extra space?",
+          "options": [
+            "O(n)",
+            "O(log n)",
+            "O(1)",
+            "O(n²)"
+          ],
+          "answer": 2,
+          "explanation": "Only two pointers (slow and fast) are stored."
+        },
+        {
+          "id": "6",
+          "topic": "Graphs",
+          "question": "Which traversal finds the shortest path in an unweighted graph?",
+          "options": [
+            "DFS",
+            "BFS",
+            "In-order",
+            "Dijkstra only"
+          ],
+          "answer": 1,
+          "explanation": "BFS explores in rings of increasing distance from the start."
+        },
+        {
+          "id": "7",
+          "topic": "Arrays",
+          "question": "Inserting at the start of an array of n elements costs:",
+          "options": [
+            "O(1)",
+            "O(log n)",
+            "O(n)",
+            "O(n log n)"
+          ],
+          "answer": 2,
+          "explanation": "Every existing element shifts one position right."
+        },
+        {
+          "id": "8",
+          "topic": "Dynamic Programming",
+          "question": "Memoisation primarily removes:",
+          "options": [
+            "Recursion",
+            "Overlapping subproblem recomputation",
+            "The need for a base case",
+            "Loops"
+          ],
+          "answer": 1,
+          "explanation": "Each subproblem's answer is cached and reused instead of recomputed."
+        }
+      ]
+    },
+    {
+      "id": "sorting-sprint",
+      "title": "Sorting Sprint",
+      "topic": "Sorting",
+      "minutes": 5,
+      "xp": 40,
+      "questions": [
+        {
+          "id": "1",
+          "topic": "Sorting",
+          "question": "Bubble sort's best case (already sorted, with early exit) is:",
+          "options": [
+            "O(n²)",
+            "O(n)",
+            "O(log n)",
+            "O(1)"
+          ],
+          "answer": 1,
+          "explanation": "One pass with no swaps proves the array is sorted."
+        },
+        {
+          "id": "2",
+          "topic": "Sorting",
+          "question": "Selection sort makes how many swaps at most?",
+          "options": [
+            "n − 1",
+            "n²",
+            "log n",
+            "n log n"
+          ],
+          "answer": 0,
+          "explanation": "One swap per position, except the last."
+        },
+        {
+          "id": "3",
+          "topic": "Sorting",
+          "question": "Insertion sort is fastest on:",
+          "options": [
+            "Reverse-sorted data",
+            "Random data",
+            "Nearly sorted data",
+            "Data with duplicates"
+          ],
+          "answer": 2,
+          "explanation": "Each item moves only a few places, giving close to O(n)."
+        }
+      ]
+    }
+  ],
+  "problems": [
+    {
+      "id": "two-sum",
+      "title": "Two Sum",
+      "difficulty": "Easy",
+      "topics": [
+        "Arrays",
+        "Hashing"
+      ],
+      "acceptance": 0,
+      "xp": 20,
+      "status": "todo",
+      "description": "Given an array of integers nums and an integer target, return the indices of the two numbers that add up to target. Each input has exactly one solution and you may not use the same element twice.",
+      "examples": [
+        {
+          "input": "2 7 11 15\n9",
+          "output": "[0,1]",
+          "explanation": "nums[0] + nums[1] = 9"
+        },
+        {
+          "input": "3 2 4\n6",
+          "output": "[1,2]"
+        }
+      ],
+      "constraints": [
+        "2 ≤ nums.length ≤ 10⁴",
+        "−10⁹ ≤ nums[i] ≤ 10⁹",
+        "Exactly one valid answer exists"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "Line 1: space-separated integers nums. Line 2: target.",
+      "outputFormat": "JSON array of two indices, in either order."
+    },
+    {
+      "id": "max-subarray",
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "topics": [
+        "Arrays",
+        "Dynamic Programming"
+      ],
+      "acceptance": 0,
+      "xp": 35,
+      "status": "todo",
+      "description": "Find the contiguous subarray with the largest sum and return that sum.",
+      "examples": [
+        {
+          "input": "-2 1 -3 4 -1 2 1 -5 4",
+          "output": "6",
+          "explanation": "[4,-1,2,1] has sum 6"
+        }
+      ],
+      "constraints": [
+        "1 ≤ nums.length ≤ 10⁵",
+        "−10⁴ ≤ nums[i] ≤ 10⁴"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "One line of space-separated integers nums.",
+      "outputFormat": "The maximum subarray sum as an integer."
+    },
+    {
+      "id": "valid-anagram",
+      "title": "Valid Anagram",
+      "difficulty": "Easy",
+      "topics": [
+        "Strings",
+        "Hashing"
+      ],
+      "acceptance": 0,
+      "xp": 15,
+      "status": "todo",
+      "description": "Given two strings s and t, return true if t is an anagram of s.",
+      "examples": [
+        {
+          "input": "anagram\nnagaram",
+          "output": "true"
+        },
+        {
+          "input": "rat\ncar",
+          "output": "false"
+        }
+      ],
+      "constraints": [
+        "1 ≤ s.length, t.length ≤ 5·10⁴",
+        "Lowercase English letters"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "Line 1: string s. Line 2: string t.",
+      "outputFormat": "true or false (lowercase)."
+    },
+    {
+      "id": "longest-substring",
+      "title": "Longest Substring Without Repeating Characters",
+      "difficulty": "Medium",
+      "topics": [
+        "Strings",
+        "Sliding Window"
+      ],
+      "acceptance": 0,
+      "xp": 40,
+      "status": "todo",
+      "description": "Given a string s, return the length of the longest substring without repeating characters.",
+      "examples": [
+        {
+          "input": "abcabcbb",
+          "output": "3",
+          "explanation": "\"abc\""
+        }
+      ],
+      "constraints": [
+        "0 ≤ s.length ≤ 5·10⁴"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(k)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "One line containing string s; it may be empty.",
+      "outputFormat": "An integer length."
+    },
+    {
+      "id": "binary-search",
+      "title": "Binary Search",
+      "difficulty": "Easy",
+      "topics": [
+        "Searching",
+        "Arrays"
+      ],
+      "acceptance": 0,
+      "xp": 15,
+      "status": "todo",
+      "description": "Given a sorted array nums and a target, return its index or -1 if it is not present. You must write an O(log n) algorithm.",
+      "examples": [
+        {
+          "input": "-1 0 3 5 9 12\n9",
+          "output": "4"
+        }
+      ],
+      "constraints": [
+        "1 ≤ nums.length ≤ 10⁴",
+        "All values are unique",
+        "nums is sorted ascending"
+      ],
+      "expected": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "Line 1: sorted space-separated integers nums. Line 2: target.",
+      "outputFormat": "An integer index, or -1."
+    },
+    {
+      "id": "sort-colors",
+      "title": "Sort Colors",
+      "difficulty": "Medium",
+      "topics": [
+        "Sorting",
+        "Two Pointers"
+      ],
+      "acceptance": 0,
+      "xp": 30,
+      "status": "todo",
+      "description": "Sort an array containing only 0, 1 and 2 in place, in one pass, without a library sort.",
+      "examples": [
+        {
+          "input": "2 0 2 1 1 0",
+          "output": "[0,0,1,1,2,2]"
+        }
+      ],
+      "constraints": [
+        "1 ≤ n ≤ 300",
+        "nums[i] is 0, 1 or 2"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "One line of space-separated integers containing only 0, 1, 2.",
+      "outputFormat": "A JSON array of sorted integers."
+    },
+    {
+      "id": "reverse-list",
+      "title": "Reverse Linked List",
+      "difficulty": "Easy",
+      "topics": [
+        "Linked Lists"
+      ],
+      "acceptance": 0,
+      "xp": 15,
+      "status": "todo",
+      "description": "Given the head of a singly linked list, reverse the list and return the new head.",
+      "examples": [
+        {
+          "input": "1 2 3 4 5",
+          "output": "[5,4,3,2,1]"
+        }
+      ],
+      "constraints": [
+        "0 ≤ nodes ≤ 5000"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "One line of space-separated list values; empty means no nodes.",
+      "outputFormat": "A JSON array of reversed values."
+    },
+    {
+      "id": "valid-parentheses",
+      "title": "Valid Parentheses",
+      "difficulty": "Easy",
+      "topics": [
+        "Stack",
+        "Strings"
+      ],
+      "acceptance": 0,
+      "xp": 15,
+      "status": "todo",
+      "description": "Given a string of brackets ()[]{} determine whether every opening bracket is closed in the correct order.",
+      "examples": [
+        {
+          "input": "()[]{}",
+          "output": "true"
+        },
+        {
+          "input": "(]",
+          "output": "false"
+        }
+      ],
+      "constraints": [
+        "1 ≤ s.length ≤ 10⁴"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "One line containing the bracket string.",
+      "outputFormat": "true or false (lowercase)."
+    },
+    {
+      "id": "merge-k-lists",
+      "title": "Merge K Sorted Lists",
+      "difficulty": "Hard",
+      "topics": [
+        "Linked Lists",
+        "Heaps"
+      ],
+      "acceptance": 0,
+      "xp": 60,
+      "status": "todo",
+      "description": "Merge k sorted linked lists into one sorted list and return it.",
+      "examples": [
+        {
+          "input": "1 4 5\n1 3 4\n2 6",
+          "output": "[1,1,2,3,4,4,5,6]"
+        }
+      ],
+      "constraints": [
+        "0 ≤ k ≤ 10⁴",
+        "Total nodes ≤ 10⁴"
+      ],
+      "expected": {
+        "time": "O(N log k)",
+        "space": "O(k)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "One sorted linked list per line, with space-separated values; an empty line is an empty list.",
+      "outputFormat": "A JSON array containing merged sorted values."
+    },
+    {
+      "id": "climbing-stairs",
+      "title": "Climbing Stairs",
+      "difficulty": "Easy",
+      "topics": [
+        "Dynamic Programming"
+      ],
+      "acceptance": 0,
+      "xp": 15,
+      "status": "todo",
+      "description": "You can climb 1 or 2 steps at a time. In how many distinct ways can you reach step n?",
+      "examples": [
+        {
+          "input": "3",
+          "output": "3",
+          "explanation": "1+1+1, 1+2, 2+1"
+        }
+      ],
+      "constraints": [
+        "1 ≤ n ≤ 45"
+      ],
+      "expected": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "starter": {
+        "python": "import sys\n\ndef solve(lines):\n    # Parse the documented input, implement the algorithm, and return output.\n    raise NotImplementedError('Implement solve')\n\nif __name__ == '__main__':\n    lines = sys.stdin.read().splitlines()\n    print(solve(lines))\n",
+        "javascript": "const fs = require('fs');\nconst input = fs.readFileSync(0, 'utf8');\nfunction solve(input) {\n  // Parse the documented input and return the required output.\n  throw new Error('Implement solve');\n}\nconsole.log(solve(input));\n",
+        "java": "import java.util.*;\npublic class Main {\n  public static void main(String[] args) {\n    Scanner in = new Scanner(System.in);\n    // Read the documented input and print the required output.\n    throw new UnsupportedOperationException(\"Implement solution\");\n  }\n}\n",
+        "cpp": "#include <iostream>\n#include <vector>\n#include <string>\n#include <stdexcept>\nusing namespace std;\nint main() {\n  // Read the documented input from cin and print the required output.\n  throw runtime_error(\"Implement solution\");\n}\n"
+      },
+      "inputFormat": "One integer n on a single line.",
+      "outputFormat": "The number of ways as an integer."
+    }
+  ]
+}

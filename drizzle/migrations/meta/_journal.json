@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796438231652,
+      "tag": "0000_authenticated_learning_records",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796530523535,
+      "tag": "0001_private_ai_quizzes",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796530845958,
+      "tag": "0002_private_compiler_test_cases",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+model|One undirected loop adds what degree?|2|1|0|Both ends count.
+model|Which class forbids directed cycles?|DAG|Complete undirected graph|Multigraph|A DAG is directed and acyclic.
+model|Edges in a four-vertex simple complete graph?|6|8|12|Count unordered pairs.
+model|Which permits repeating edges?|Walk|Simple path|Tree edge set only|Walks allow repeated steps.
+model|Which undirected graph is a tree?|Connected acyclic|Connected cyclic|Disconnected acyclic|All nodes connect with no cycle.
+model?|Can two vertices share several roads?|Yes. A multigraph keeps parallel edges distinct.
+model?|What makes a graph bipartite?|Every edge must cross between two disjoint groups.
+storage|Dense pair lookup in a matrix costs?|O(1)|O(V)|O(E)|Index row and column.
+storage|Best common sparse neighbor representation?|Adjacency list|Full matrix|Unindexed edge stream|Lists store actual neighbors.
+storage|Space for a V by V matrix?|Θ(V²)|Θ(V)|Θ(1)|Each pair gets a slot.
+storage|Which structure naturally sorts edges?|Edge list|Visited set|Parent vector|Each record carries its cost.
+storage|Where store an isolated vertex?|Empty neighbor list|Self-loop|Extra edge|It exists with no links.
+storage?|Why avoid zero for absence?|Free links may cost zero.
+storage?|How do you delete a vertex?|Remove its incident records and its own storage, updating IDs if compacted.
+storage?|Why mirror matrix updates?|Undirected adjacency holds in both directions.
+breadth|Which traversal finds the shortest path in an unweighted graph?|BFS|DFS|In-order|BFS expands by distance.
+breadth|When should BFS mark discovered vertices?|On enqueue|After all neighbors finish|On second visit|This prevents duplicate entries.
+breadth|Which end serves the queue?|Front|Middle|Newest|FIFO keeps layers ordered.
+breadth|Where do simultaneous sources begin?|Distance zero|Distance one|Infinity|Every source starts reached.
+breadth|Unreachable fresh oranges imply?|Impossible spread|Time zero|One extra minute|No infection route exists.
+breadth?|How to count provinces?|Start a search at each still-unseen city and count starts.
+breadth?|How to clone cycles safely?|Register the clone before processing neighbors.
+depth|Which state proves a directed DFS back edge?|Active|Finished|Unseen|An active ancestor closes a cycle.
+depth|Which structure replaces recursion?|Stack|Min heap|FIFO only|Recent frames resume first.
+depth|How many orthogonal neighbors can a grid cell have?|4|8|2|Each axis has two directions.
+depth|Which neighbor conflicts in two-coloring?|Same color|Opposite color|Uncolored|Adjacent colors must differ.
+depth|Which edge must undirected DFS skip?|Incoming edge|Every visited endpoint|All outgoing edges|Returning on that edge alone is no cycle.
+depth?|How do you count islands?|Flood unseen land and count starts.
+depth?|Why remember the next neighbor in a frame?|Resume the correct loop after a child returns.
+depth?|Can DFS guarantee fewest hops?|No. It can follow a long branch first.
+greedy|Which edge invalidates standard Dijkstra assumptions?|Negative|Zero|Positive|A settled label might improve.
+greedy|Which tentative label settles next?|Smallest|Largest|Newest|A nonnegative continuation cannot undercut it.
+greedy|Current distance 7 and edge cost 4 give which candidate?|11|4|3|Costs add.
+greedy|What recovers a path?|Parent chain|Degree sum|Vertex count|Parents record improvements.
+greedy|Where does a zero-cost improvement enter 0-1 BFS?|Front|Rear|Random position|It belongs to the same layer.
+greedy?|Why skip stale heap entries?|A cheaper label was inserted later.
+greedy?|How does A* prioritize?|Add a remaining-cost heuristic to the distance already paid.
+negative|Maximum simple path edges for six vertices?|5|6|12|Vertices cannot repeat.
+negative|Which Floyd index belongs outside?|Intermediate|Source|Target|Each stage adds a permitted intermediate.
+negative|What reveals a negative cycle in Floyd?|Negative diagonal|Zero diagonal|Negative off-diagonal|A negative return walk contains one.
+negative|Two stops permit how many flight legs?|3|2|1|Intermediate airports exclude endpoints.
+negative|Which graph permits one topological relaxation pass?|DAG|Any cyclic graph|Complete undirected graph|All predecessors finish first.
+negative?|Why skip unreachable tails?|They cannot extend any known source path.
+negative?|When can Bellman-Ford stop early?|An entire sweep makes no improvement.
+negative?|Does a disconnected negative cycle harm source distances?|Only cycles reachable from the source can affect them.
+cuts|Edges in a spanning tree of seven vertices?|6|7|5|A tree has V−1 edges.
+cuts|What does Prim minimize each step?|Crossing weight|Source distance|Endpoint ID|A light cut edge is safe.
+cuts|Disconnected input yields what when restarted?|Forest|Single tree|Cycle|No edge connects different components.
+cuts|Can an MST use a negative edge?|Yes|Never|Only in a cycle|Total cost allows negative weights.
+cuts|Which cycle edge cannot be in an MST?|Unique heaviest|Unique lightest|Every tied edge|A cheaper exchange exists.
+cuts?|Why can a shortest path tree cost more?|It optimizes routes from one source instead of total wiring.
+cuts?|Why discard a stale Prim edge?|Both ends are already connected.
+union|What is the first Kruskal ordering key?|Weight|Degree|Source ID|Cheap edges come first.
+union|How is a singleton initialized?|Parent is self|Parent is always zero|Parent is a neighbor|It is its own root.
+union|What proves an edge closes a DSU cycle?|Equal roots|Different roots|Equal sizes|A path already exists.
+union|Which tree attaches under union by size?|Smaller|Larger|Always left|This bounds height growth.
+union|When does rank rise?|Equal-rank merge|Every find|Every deletion|Equal ranks can increase height.
+union?|What does compression preserve?|Membership and representatives remain the same.
+union?|How many edges for ten vertices and three components?|Seven, since each component contributes size minus one.
+union?|Why can tied inputs give different forests?|Several minimum crossing edges can be equally safe.
+schedule|Which vertices initialize Kahn?|Zero indegree|Zero outdegree|All with loops|They have no prerequisites.
+schedule|What if Kahn emits fewer than V?|Cycle exists|Unique order|All done|Remaining dependencies block progress.
+schedule|What yields DFS topological order on a DAG?|Reverse finish order|Discovery order|Sorted degree|Successors finish earlier.
+schedule|Which word position constrains alien ordering?|First mismatch|Last letter always|Every mismatch|Earlier letters decide comparison.
+schedule|Which finds minimum Word Ladder steps?|BFS|Kruskal|Prim|Each legal transformation costs one.
+schedule?|When is a prefix pair invalid?|A longer word precedes its exact prefix.
+schedule?|What signals multiple valid orders in a DAG?|Two or more currently available zero-indegree choices.
+critical|Which transformation does Kosaraju use?|Transpose|Complement|Weight doubling|Reverse all arcs.
+critical|Which relation defines an SCC?|Mutual reachability|One-way reachability|Same degree|Every pair can travel both ways.
+critical|Bridge criterion for DFS child v of u?|low[v] > tin[u]|low[v] < tin[u]|low[v] == tin[u]|No alternate path reaches u or above.
+critical|Which root is an articulation point?|Two DFS children|One DFS child|Any root|Distinct child branches disconnect.
+critical|What does a Hamiltonian path cover once?|Vertices|Edges|Only bridges|Each vertex appears exactly once.
+critical?|What allows a flow algorithm to undo choices?|Residual reverse arcs represent cancellable flow.
+critical?|How do Euler circuits constrain degrees in undirected graphs?|Every incident arrival has a departure so all degrees are even.
+critical?|When does Tarjan pop a component?|When a vertex has low link equal to its discovery index after exploration.

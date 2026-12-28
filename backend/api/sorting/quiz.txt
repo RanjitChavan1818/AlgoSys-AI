@@ -1,0 +1,78 @@
+bubble|What is compared in each inner step?|Neighbors|First and last only|Random positions|Every exchange crosses one adjacent pair.
+bubble|Where does the largest active value finish a forward ascending pass?|Right edge|Left edge|Middle|It wins every remaining adjacent comparison.
+bubble|Why shorten the next pass?|The suffix is final|The prefix is empty|Duplicates disappear|Each pass settles one more maximum.
+bubble|What change produces descending order?|Swap when left is smaller|Swap only equal keys|Skip the final pair|Smaller keys then travel right.
+bubble|What is the maximum number of useful passes for n positive items?|n−1|n²|2n|One remaining item is automatically placed.
+bubble|Which state proves early termination?|A whole pass without swaps|One ordered pair|One swap|All neighboring pairs must be ordered.
+bubble|What preserves stability?|Strict comparisons for exchanges|Swapping equal keys|Distant exchanges|Equal neighbors never cross.
+bubble|How many inversions does one valid adjacent exchange remove?|1|2|n|Only the exchanged pair changes relative order.
+bubble|What is optimized best-case time?|Θ(n)|Θ(1)|Θ(n²)|A clean scan still examines n−1 pairs.
+bubble|What auxiliary storage is required by the iterative algorithm?|Constant|One buffer per pass|Linear stack|Indices and a swap flag suffice.
+bubble!|After one forward ascending pass on 3 2 1?|2 1 3|1 2 3|2 3 1|Three crosses both smaller elements.
+bubble!|How many swaps sort 2 1 2 with strict comparison?|1|2|0|Only the first two items form an inversion.
+bubble!|How many probes before early exit on 1 2 3 4?|3|6|1|The first pass visits all three pairs.
+selection|What does the prefix contain after i rounds?|The i smallest items in order|Only the maximum|Unclassified items|Each round fixes one smallest remaining item.
+selection|Which index initializes the next minimum?|First unsorted|Always zero|Last sorted|Start inside the eligible suffix.
+selection|What changes for descending selection?|Choose the maximum|Choose the median|Remove the first value|A descending prefix starts with the largest values.
+selection|When should the standard swap occur?|After the suffix scan|After each smaller value|Before comparing|The final minimum is then known.
+selection|How many comparisons are needed on increasing input?|n(n−1)/2|n−1|0|Each suffix still needs a complete scan.
+selection|How many non-self swaps at most for n positive items?|n−1|n²|n+1|Each round uses at most one.
+selection|Why can a standard swap break stability?|An item jumps over a tie|The minimum is unique|The scan is linear|A distant exchange can reverse equal records.
+selection|Which move makes stable selection possible?|Shift an intervening block|Select the final tied key|Reverse the suffix|Shifting preserves the order of displaced items.
+selection|What resource can standard selection conserve?|Array writes|Key comparisons|Input length|Most comparisons only update a local index.
+selection|Is ordinary selection adaptive to sorted input?|No, all suffixes are scanned|Yes, one clean round stops it|Yes, it skips all comparisons|A minimum at the front says nothing about later order.
+selection!|First minimum index for 7 4 1 1 with strict updates?|2|3|1|The second one does not replace its equal.
+selection!|First exchange result for 8 5 2 6?|2 5 8 6|2 8 5 6|5 8 2 6|Exchange indices zero and two.
+selection!|How many comparisons for five items?|10|5|15|Add 4,3,2 and 1.
+insertion|Which region is ordered before each insertion?|Prefix|Suffix|Only the last pair|The previous round placed one more key.
+insertion|Why save the key first?|Its slot can be overwritten|It must be doubled|It is always the minimum|The first shift can destroy the original value.
+insertion|Which way do larger predecessors move for ascending order?|Right|Left|Nowhere|A slot opens before them.
+insertion|What protects the left edge?|Check j > 0 before reading j−1|Read the last key first|Use j ≥ 0|The predecessor is invalid at zero.
+insertion|Which shift condition preserves equal order?|Previous > key|Previous ≥ key|Previous = key|Equal predecessors remain before the incoming key.
+insertion|Why is ordinary insertion adaptive?|Shifts reflect inversions|It allocates variable buffers|It always halves the input|Nearly ordered input requires little movement.
+insertion|What does online sorting allow?|Insert each arrival immediately|Read only the last item|Predict future values|The prefix can grow one arrival at a time.
+insertion|Which boundary preserves ties in binary insertion?|Upper bound|Lower bound|Median|New ties follow older ties.
+insertion|Which cost remains quadratic in worst-case binary insertion?|Element movement|Key comparisons|Stack space|Each new minimum shifts the entire prefix.
+insertion|Which input maximizes shifts for distinct ascending output?|Reverse sorted|Already sorted|A singleton|Every pair starts inverted.
+insertion!|Insert 3 into 1 4 6. How many shifts?|2|3|1|Six and four move right.
+insertion!|After processing index 1 in 4 2 1?|2 4 1|1 2 4|4 1 2|Only the first two positions participate.
+insertion!|Upper insertion index of 2 in 1 2 2 4?|3|1|2|Both older twos come before the new one.
+merge|Which paradigm describes recursive merging?|Divide and conquer|Random sampling|Hashing|Solve two smaller runs then combine.
+merge|Which lengths form the base case?|Zero or one|Exactly two only|Only odd lengths|Such runs need no rearrangement.
+merge|How do you choose the next merged item?|Smaller unconsumed head|Larger tail always|Random key|The smallest remaining value begins a run.
+merge|Which tie rule preserves stability?|Take the left head|Take the right head|Swap both heads|The left run precedes the right in the input.
+merge|What happens when a run empties?|Copy the other tail|Discard the tail|Restart both scans|The surviving run is already ordered.
+merge|How does bottom-up width change?|Doubles|Decreases by one|Never changes|Two adjacent runs become one larger run.
+merge|What is standard array merge buffer space?|Θ(n)|Θ(1)|Θ(n²)|The final merge can hold all values.
+merge|How deep is a balanced recursion stack?|Θ(log n)|Θ(n)|Θ(n log n)|Halving limits active calls.
+merge|What makes linked-list merging memory efficient?|Relinking nodes|Index arithmetic|Copying all records|Existing next pointers can build the output.
+merge|What is the work per complete recursion level?|Θ(n)|Θ(n²)|Θ(log n)|The disjoint runs cover all elements.
+merge!|First two merged values from 1 5 and 2 3?|1 2|1 5|2 3|Compare 1 with 2 then 5 with 2.
+merge!|How many bottom-up rounds for length five?|3|2|5|Use widths 1,2 and 4.
+merge!|What is the midpoint of [2,9) rounded down?|5|6|4|Two plus floor of seven divided by two gives five.
+quick|What does Lomuto place at its returned index?|The chosen pivot|Always the minimum|The average|The last exchange puts the pivot between partitions.
+quick|What does the boundary track before a Lomuto probe?|End of the accepted region, excluded|Largest array index|Recursion depth|Accepted values occupy the positions before the boundary.
+quick|How does a last pivot behave on increasing distinct keys?|Repeatedly chooses the maximum|Always balances|Always chooses the median|One side loses only the pivot.
+quick|Which sample forms a typical median-of-three?|First, middle and last|Three smallest|Three largest|The median of sampled positions estimates a central key.
+quick|What does random pivot selection improve?|Expected balance over many runs|Guaranteed perfect balance|Stability|Random choices avoid a fixed adversarial position pattern.
+quick|What does a typical Hoare split return?|Boundary between partitions|Always a final pivot|Count of duplicates|The pivot can remain inside either side.
+quick|Which region can three-way recursion skip?|Equal band|Smaller band|Larger band|Equal values already belong between the outer groups.
+quick|How can recursion stack depth be bounded?|Recurse on smaller side and loop on larger|Always recurse left first|Choose the first pivot|The recursively entered side is at most half.
+quick|Why is ordinary Quick Sort unstable?|Long exchanges can reorder ties|It uses recursion|It compares with a pivot|Equal records may cross indirectly.
+quick|What is the worst work for repeated 0 and n−1 splits?|Θ(n²)|Θ(n)|Θ(log n)|The scanned lengths decrease by one.
+quick!|Last pivot on 4 1 3. What final pivot index?|1|0|2|One item is smaller than three.
+quick!|Median of endpoints and middle of 8 4 1 3 6?|6|1|8|The sample is 8,1,6.
+quick!|How many outer items remain after three-way partitioning 5 5 5 around 5?|0|2|3|Every item joins the equal region.
+heap|What shape does an array heap represent?|Complete binary tree|Always a perfect tree|Sorted linked list|The last level fills left to right.
+heap|Where is the largest max-heap value?|Root|Rightmost leaf|Last internal node|Every parent dominates its descendants.
+heap|What is the right child of zero-based i?|2i+2|2i+1|i+2|Children occupy consecutive slots after earlier levels.
+heap|Which node begins bottom-up heap building?|floor(n/2)−1|n−1|Root always|All later nodes are leaves.
+heap|Why does bottom-up construction take linear time?|Most nodes have small height|Every sift reaches the root|All nodes are leaves|The sum of node heights grows linearly.
+heap|Which child should win a max-heap sift?|Larger child|Always left|Always right|The moved parent must dominate both children.
+heap|Which heap yields descending order by end extraction?|Min heap|Max heap|Either without changes|The smallest elements are fixed at the right.
+heap|Why shrink the live heap before restoring?|Protect the finished suffix|Delete all duplicates|Increase tree height|Extracted maxima must remain untouched.
+heap|How much extra space does iterative sift use?|Θ(1)|Θ(n)|Θ(log n) stack|It tracks a few indices in a loop.
+heap|What limits one extraction after the root swap?|Tree height|Number of leaves times height|Array sum|The replacement follows one downward path.
+heap!|Parent index of child 6?|2|3|1|Floor of five divided by two equals two.
+heap!|Which child replaces 1 above children 5 and 7?|7|5|1|The larger child must rise.
+heap!|Live heap size after two extractions from eight elements?|6|7|4|Each extraction removes one live position.
