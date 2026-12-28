@@ -1,3 +1,5 @@
+from django.http import JsonResponse
+from django.views.decorators.http import require_GET
 from django.urls import path
 from django.contrib import admin
 from api import course, code_mentor, adaptive
@@ -6,7 +8,14 @@ from rest_framework_simplejwt.views import TokenRefreshView
 
 from api import practice, developer, auth, views, ai, chat, learning_memory
 
+
+@require_GET
+def health(request):
+    return JsonResponse({"status": "ok", "service": "AlgoSys API"})
+
+
 urlpatterns = [
+    path("api/health/", health),
     path("api/ai/adaptive/",adaptive.AdaptiveView.as_view()),
     path("api/ai/code-mentor/",code_mentor.Mentor.as_view()),
     path("api/ai/code-mentor/<int:pk>/",code_mentor.Mentor.as_view()),

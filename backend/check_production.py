@@ -1,0 +1,44 @@
+"""Run from backend/ with an unreachable database and no local dotenv files."""
+import os
+import secrets
+import sys
+
+os.environ.update(
+    DJANGO_SETTINGS_MODULE="config.settings",
+    DJANGO_ENV="production",
+    DJANGO_DEBUG="1",
+    DJANGO_SECRET_KEY=secrets.token_urlsafe(64),
+    OTP_SECRET=secrets.token_urlsafe(48),
+    DATABASE_URL="postgresql://127.0.0.1:1/check_only?sslmode=require",
+    WEB_URL="https://web.example.invalid",
+    API_URL="https://api.example.invalid/api",
+    ALLOWED_HOSTS="api.example.invalid",
+    CORS_ALLOWED_ORIGINS="https://web.example.invalid,https://preview.example.invalid",
+    CSRF_TRUSTED_ORIGINS="https://web.example.invalid",
+    DJANGO_HSTS_SECONDS="3600",
+    DJANGO_HSTS_SUBDOMAINS="1",
+    DJANGO_HSTS_PRELOAD="1",
+)
+
+import django
+from django.conf import settings
+from django.core.management import call_command
+from django.test import Client
+from django.templatetags.static import static
+
+django.setup()
+call_command("check", deploy=True, fail_level="WARNING")
+call_command("collectstatic", interactive=False, verbosity=0)
+assert not settings.DEBUG
+client = Client(HTTP_HOST="api.example.invalid")
+assert client.get("/api/health/").status_code == 301
+client.defaults["HTTP_X_FORWARDED_PROTO"] = "https"
+origin = "https://preview.example.invalid"
+response = client.get("/api/health/", HTTP_ORIGIN=origin)
+assert response.json() == {"status": "ok", "service": "AlgoSys API"}
+assert response["Access-Control-Allow-Origin"] == origin
+assert "Access-Control-Allow-Origin" not in client.get("/api/health/", HTTP_ORIGIN="https://bad.invalid")
+assert "sentence_transformers" not in sys.modules
+assert client.get(static("admin/css/base.css")).status_code == 200
+assert client.get("/private-media/example.jpg").status_code == 404
+print("Production smoke checks passed")

@@ -3,11 +3,44 @@ import secrets
 from configparser import ConfigParser
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlsplit
 
+import dj_database_url
+from django.core.exceptions import ImproperlyConfigured
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-load_dotenv(BASE_DIR / ".env", override=False)
+if os.getenv("DJANGO_ENV", "development") == "development":
+    load_dotenv(BASE_DIR / ".env", override=False)
+ENV = os.getenv("DJANGO_ENV", "development")
+if ENV not in {"development", "production"}:
+    raise ImproperlyConfigured("Set DJANGO_ENV to development or production")
+PRODUCTION = ENV == "production"
+DEBUG = not PRODUCTION and os.getenv("DJANGO_DEBUG", "0").lower() in {"1", "true"}
+
+
+def configured(name, default=None):
+    value = os.getenv(name, None if PRODUCTION else default)
+    if not value or not value.strip():
+        raise ImproperlyConfigured(f"Missing {name}")
+    return value.strip()
+
+
+def origins(name):
+    values = [v.strip().rstrip("/") for v in os.getenv(name, WEB_URL).split(",")]
+    for value in values:
+        url = urlsplit(value)
+        if (not url.hostname or "*" in value or url.username is not None
+                or url.scheme not in ({"https"} if PRODUCTION else {"http", "https"})
+                or url.path or url.query or url.fragment):
+            raise ImproperlyConfigured(f"Invalid origin in {name}")
+    return values
+
+
+if PRODUCTION:
+    if len(configured("DJANGO_SECRET_KEY")) < 50:
+        raise ImproperlyConfigured("Use a strong DJANGO_SECRET_KEY of at least 50 characters")
+    configured("OTP_SECRET")
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 if not SECRET_KEY:
     keyfile = BASE_DIR / ".secret"
@@ -15,10 +48,16 @@ if not SECRET_KEY:
         keyfile.write_text(secrets.token_urlsafe(64))
     SECRET_KEY = keyfile.read_text().strip()
 
-WEB_URL = os.getenv("WEB_URL", "http://localhost:8080").rstrip("/")
-API_URL = os.getenv("API_URL", "http://127.0.0.1:8000/api").rstrip("/")
-ALLOWED_HOSTS = os.getenv("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
-CORS_ALLOWED_ORIGINS = [WEB_URL]
+WEB_URL = configured("WEB_URL", "http://localhost:8080").rstrip("/")
+API_URL = configured("API_URL", "http://127.0.0.1:8000/api").rstrip("/")
+ALLOWED_HOSTS = [h.strip() for h in configured("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")]
+if any(not h or "*" in h or h.startswith(".") for h in ALLOWED_HOSTS):
+    raise ImproperlyConfigured("Specify exact ALLOWED_HOSTS")
+CORS_ALLOWED_ORIGINS = origins("CORS_ALLOWED_ORIGINS")
+CSRF_TRUSTED_ORIGINS = origins("CSRF_TRUSTED_ORIGINS")
+if PRODUCTION and (WEB_URL not in CORS_ALLOWED_ORIGINS or not API_URL.startswith("https://")
+                   or urlsplit(API_URL).hostname not in ALLOWED_HOSTS or urlsplit(API_URL).path != "/api"):
+    raise ImproperlyConfigured("Check WEB_URL, API_URL and allowed hosts/origins")
 ROOT_URLCONF = "config.urls"
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.sessions", "django.contrib.messages", "django.contrib.staticfiles",
@@ -26,16 +65,23 @@ INSTALLED_APPS = [
     "corsheaders", "rest_framework", "api",
 ]
 MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
     "django.contrib.messages.middleware.MessageMiddleware",
-    "django.middleware.security.SecurityMiddleware",
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+if PRODUCTION:
+    STORAGES = {
+        "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
+    }
 TEMPLATES = [{
     "BACKEND": "django.template.backends.django.DjangoTemplates",
     "APP_DIRS": True,
@@ -56,6 +102,20 @@ DATABASES = {
         "OPTIONS": {"connect_timeout": 5},
     }
 }
+if PRODUCTION or os.getenv("DATABASE_URL"):
+    db = dj_database_url.parse(configured("DATABASE_URL"), conn_max_age=0)
+    if db["ENGINE"] != "django.db.backends.postgresql":
+        raise ImproperlyConfigured("Expected PostgreSQL DATABASE_URL")
+    if PRODUCTION:
+        options = db.setdefault("OPTIONS", {})
+        if options.get("sslmode") not in {"verify-ca", "verify-full"}:
+            options["sslmode"] = "require"
+        options.update(connect_timeout=5, prepare_threshold=None)
+        db["DISABLE_SERVER_SIDE_CURSORS"] = True
+    elif db["HOST"] not in {"localhost", "127.0.0.1", "::1"}:
+        raise ImproperlyConfigured("Development DATABASE_URL must be local")
+    DATABASES["default"] = db
+
 AUTH_USER_MODEL = "api.User"
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 USE_TZ = True
@@ -69,7 +129,8 @@ REST_FRAMEWORK = {
 SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(hours=1),
               "TOKEN_REFRESH_SERIALIZER": "api.jwt.VersionedRefresh"}
 gmail = ConfigParser(interpolation=None)
-gmail.read(BASE_DIR / "gmail.ini", encoding="utf-8-sig")
+if not PRODUCTION:
+    gmail.read(BASE_DIR / "gmail.ini", encoding="utf-8-sig")
 sender = gmail.get("gmail", "email", fallback="").strip()
 app_password = gmail.get("gmail", "app_password", fallback="").replace(" ", "")
 EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com" if sender or app_password else "")
@@ -98,7 +159,11 @@ AUTH_PASSWORD_VALIDATORS = [
         "MinimumLengthValidator", "UserAttributeSimilarityValidator",
         "CommonPasswordValidator", "NumericPasswordValidator")
 ]
-if WEB_URL.startswith("https://"):
+if PRODUCTION:
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+    SECURE_HSTS_SECONDS = int(os.getenv("DJANGO_HSTS_SECONDS", "3600"))
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = os.getenv("DJANGO_HSTS_SUBDOMAINS", "0") == "1"
+    SECURE_HSTS_PRELOAD = os.getenv("DJANGO_HSTS_PRELOAD", "0") == "1"
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = CSRF_COOKIE_SECURE = True
 
@@ -114,4 +179,6 @@ KNOWLEDGE_RESULTS = int(os.getenv("KNOWLEDGE_RESULTS","5"))
 KNOWLEDGE_TOKENS = int(os.getenv("KNOWLEDGE_TOKENS","2000"))
 
 MEDIA_ROOT = Path(os.getenv("PROFILE_MEDIA_ROOT", BASE_DIR / "private-media"))
+if MEDIA_ROOT.resolve().is_relative_to(STATIC_ROOT.resolve()):
+    raise ImproperlyConfigured("Private media cannot be stored under STATIC_ROOT")
 PROFILE_SKILL_LIMIT = 24
