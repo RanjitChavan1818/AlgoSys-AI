@@ -17,8 +17,8 @@ from .models import User, OTPChallenge as Challenge, OTPWindow
 from . import otp_mail
 
 VERIFY, RESET = Challenge.Purpose.VERIFY, Challenge.Purpose.RESET
-TTL = timedelta(minutes=10)
-PUBLIC = "If an account exists for this email address, a verification code will be sent shortly."
+TTL = timedelta(minutes=settings.OTP_TTL_MINUTES)
+PUBLIC = "If an account exists for this email address, check your inbox for a verification code."
 INVALID = "Incorrect OTP. Check the six digits and try again."
 DUPLICATE = "This email is already registered. Please log in or reset your password."
 PENDING = "Email verification required. Log in with your original password to resume verification."
@@ -77,7 +77,7 @@ def eligible(u, purpose):
 
 def payload(c):
     now = timezone.now()
-    return dict(detail=PUBLIC if c.purpose==RESET else "Email verification required. Use the latest code sent to your inbox.", challenge=str(c.id),
+    return dict(detail=PUBLIC if c.purpose==RESET else "Email verification required. Check your inbox for the latest code.", challenge=str(c.id),
                 expiresIn=max(0, round((c.expires_at-now).total_seconds())),
                 resendIn=max(0, round((c.last_sent_at+timedelta(seconds=60)-now).total_seconds())))
 
@@ -182,7 +182,7 @@ def verify(email, pk, purpose, code):
         token=secrets.token_urlsafe(48)
         c.reset_digest=proof(c,"reset",token)
         c.reset_expires=now+TTL
-        result={"authorization":token,"expiresIn":600}
+        result={"authorization":token,"expiresIn":int(TTL.total_seconds())}
     c.save()
     return Response(result)
 

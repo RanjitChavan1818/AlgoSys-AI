@@ -6,6 +6,12 @@ from io import BytesIO
 import hmac
 import secrets
 import uuid
+import re
+import logging
+from threading import BoundedSemaphore
+from django.conf import settings
+from rest_framework.exceptions import APIException
+from .media import owned
 
 from django.core.files.base import ContentFile
 from django.db import transaction,IntegrityError
@@ -157,18 +163,37 @@ class Frame(serializers.Serializer):
         return v
 
 
+class MediaUnavailable(APIException):
+    status_code = 503
+    default_detail = "Image storage unavailable. Please try again later."
+
+
+_image_slot = BoundedSemaphore(1)
+
+
 def process(upload,kind):
-    if not upload or upload.size>(5 if kind=="avatar" else 10)*1024*1024:
-        raise serializers.ValidationError("Select a photo up to 5 MB or a cover up to 10 MB.")
+    with _image_slot:
+        return optimize(upload, kind)
+
+
+def optimize(upload,kind):
+    if not upload or upload.size>(5 if kind=="avatar" else 8)*1024*1024:
+        raise serializers.ValidationError("Select a photo up to 5 MB or a cover up to 8 MB.")
     try:
         img=Image.open(upload,formats=["JPEG","PNG","WEBP"])
         if img.width*img.height>24000000 or max(img.size)>8192 or min(img.size)<96 or getattr(img,"is_animated",False):
             raise serializers.ValidationError("Use a still image between 96 and 8192 pixels, up to 24 MP.")
-        img=ImageOps.exif_transpose(img).convert("RGB")
-        img.thumbnail((2400,2400),Image.Resampling.LANCZOS)
+        img.draft("RGB", (1600, 1600))
+        img.load()
+        ImageOps.exif_transpose(img, in_place=True)
+        # Local originals keep their legacy resolution for repositioning.
+        bounds = (512, 512) if kind == "avatar" else (1600, 600)
+        img.thumbnail(bounds if settings.MEDIA_STORAGE_PROVIDER == "neon" else (2400,2400),
+                      Image.Resampling.LANCZOS)
+        img=img.convert("RGB")
         img.info.clear()
         out=BytesIO()
-        img.save(out,"WEBP",quality=90)
+        img.save(out,"WEBP",quality=84)
         return out.getvalue(),img.size
     except (OSError,ValueError,Image.DecompressionBombError,SyntaxError,EOFError):
         raise serializers.ValidationError("Use a valid JPEG, PNG or WebP image.") from None
@@ -179,8 +204,15 @@ def box(frame,size):
     return tuple(round(p*n/100) for p,n in zip([x,y,x+w,y+h],size*2))
 
 
+def permitted(user, kind):
+    name = getattr(user, kind).name
+    return owned(name, user.pk, kind) or (
+        settings.MEDIA_STORAGE_PROVIDER == "local" and re.fullmatch(r"profiles/[0-9a-f]{32}\.webp", name)
+    )
+
+
 def deliver(user,kind,original=False):
-    if kind not in ("avatar","cover") or not getattr(user,kind):
+    if kind not in ("avatar","cover") or not getattr(user,kind) or not permitted(user, kind):
         raise Http404
     try:
         with getattr(user,kind).open("rb") as f:
@@ -189,12 +221,14 @@ def deliver(user,kind,original=False):
             else:
                 im=Image.open(f)
                 im=im.crop(box(user.framing[kind],im.size))
-                im.thumbnail((640,640) if kind=="avatar" else (1920,640),Image.Resampling.LANCZOS)
+                im.thumbnail((512,512) if kind=="avatar" else (1600,600),Image.Resampling.LANCZOS)
                 out=BytesIO()
-                im.save(out,"WEBP",quality=90)
+                im.save(out,"WEBP",quality=84)
                 data=out.getvalue()
     except FileNotFoundError:
-        raise Http404
+        raise Http404 from None
+    except Exception:
+        raise MediaUnavailable() from None
     return HttpResponse(data,content_type="image/webp",headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"})
 
 
@@ -206,17 +240,34 @@ class PublicImage(Public):
         return deliver(user,kind)
 
 
-def cleanup(storage,name):
-    if name.startswith("profiles/") and not User.objects.filter(avatar=name).exists() and not User.objects.filter(cover=name).exists():
-        storage.delete(name)
+def cleanup(storage, name, uid, kind):
+    legacy = settings.MEDIA_STORAGE_PROVIDER == "local" and re.fullmatch(r"profiles/[0-9a-f]{32}\.webp", name)
+    if not legacy and not owned(name, uid, kind):
+        return
+    try:
+        if not User.objects.filter(avatar=name).exists() and not User.objects.filter(cover=name).exists():
+            storage.delete(name)
+    except Exception:
+        logging.getLogger(__name__).warning("Unreferenced image cleanup deferred. Review private storage.")
 
 
 class Picture(APIView):
     def get(self,request,kind):
         return deliver(request.user,kind,request.query_params.get("original")=="1")
 
-    @transaction.atomic
-    def change(self,request,kind):
+    def change(self, request, kind):
+        pending = []
+        try:
+            with transaction.atomic(durable=True):
+                return self.update_picture(request, kind, pending)
+        except Exception as exc:
+            if pending:
+                cleanup(*pending)
+            if isinstance(exc, (APIException, Http404)):
+                raise
+            raise MediaUnavailable() from None
+
+    def update_picture(self, request, kind, pending):
         if kind not in ("avatar","cover"):
             raise Http404
         user=User.objects.select_for_update().get(pk=request.user.pk)
@@ -229,7 +280,7 @@ class Picture(APIView):
             upload=request.FILES.get("image")
             if upload:
                 data,size=process(upload,kind)
-            elif field:
+            elif field and permitted(user,kind):
                 with field.open("rb") as f:
                     size=Image.open(f).size
             else:
@@ -242,10 +293,14 @@ class Picture(APIView):
                 raise serializers.ValidationError("Use the required crop ratio or a larger image.")
             user.framing[kind]=frame
             if upload:
-                field.save(uuid.uuid4().hex+".webp",ContentFile(data),save=False)
+                prefix = "profile-images" if kind == "avatar" else "cover-images"
+                key = f"{prefix}/{user.pk}/{uuid.uuid4().hex}.webp"
+                pending.extend((field.storage, key, user.pk, kind))
+                field.name = field.storage.save(key, ContentFile(data))
+                pending[1] = field.name
         user.save(update_fields=[kind,"framing"])
         if old and old!=getattr(user,kind).name:
-            transaction.on_commit(partial(cleanup,field.storage,old),robust=True)
+            transaction.on_commit(partial(cleanup,field.storage,old,user.pk,kind),robust=True)
         return Response(auth.profile(user))
 
     post=delete=change

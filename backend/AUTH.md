@@ -11,7 +11,7 @@ For deployment, supply a random independent `OTP_SECRET` of at least 32 characte
 ## Testing in the application
 
 1. Open /register with a mailbox you control. Enter your details. Check the masked address on /verify-email and paste all six digits, including an initial zero if present. After activation use Continue to Login. To resume an incomplete registration, enter the pending credentials on /login.
-2. Request a replacement after 60 seconds. Only the latest challenge can activate the account. After five wrong attempts a new code is needed. Codes expire after ten minutes. Legacy links open the verification page without changing account state.
+2. Request a replacement after 60 seconds. Only the latest challenge can activate the account. After five wrong attempts a new code is needed. Codes expire after OTP_TTL_MINUTES (default 10). Legacy links open the verification page without changing account state.
 3. Use Forgot password on /login. Enter the email, then the code on /verify-reset-otp. The public request response is the same for unregistered addresses. Only active verified accounts receive reset mail.
 4. Enter the new password twice on /reset-password. Confirm that the old password and previous sessions fail and the new password works. Check for the password change notification. A page reload at the password stage intentionally discards the in-memory reset authorization.
 
@@ -36,7 +36,7 @@ The shared hourly send budgets are five requests per normalized address and 30 p
 
 ## Delivery and operations
 
-SMTP runs in a bounded background thread pool after transaction commit. A 202 acknowledges a request, not inbox delivery. A worker shutdown can interrupt queued delivery. In that case request a new code after the cooldown. The application records failures without printing recipient details, codes or SMTP credentials. Notification delivery cannot reverse a completed password change.
+Production uses EMAIL_PROVIDER=brevo over HTTPS. See DEPLOYMENT.md. Email runs in a bounded background thread pool after transaction commit. A 202 acknowledges a request, not inbox delivery. A worker shutdown can interrupt queued delivery. In that case request a new code after the cooldown. The application records failures without printing recipient details, codes or SMTP credentials. Notification delivery cannot reverse a completed password change.
 
 Plan periodic cleanup of expired challenge records and obsolete rate windows according to your data retention policy. Keep active windows, unexpired grants and any pending registration still needed for resumption. The application uses Django's in-memory outbox only in automated tests. Run concurrency tests on PostgreSQL.
 

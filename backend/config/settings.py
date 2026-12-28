@@ -128,13 +128,40 @@ REST_FRAMEWORK = {
 }
 SIMPLE_JWT = {"ACCESS_TOKEN_LIFETIME": timedelta(hours=1),
               "TOKEN_REFRESH_SERIALIZER": "api.jwt.VersionedRefresh"}
+EMAIL_PROVIDER = os.getenv("EMAIL_PROVIDER", "brevo" if PRODUCTION else "smtp")
+MEDIA_STORAGE_PROVIDER = os.getenv("MEDIA_STORAGE_PROVIDER", "neon" if PRODUCTION else "local")
+if EMAIL_PROVIDER not in {"smtp", "brevo"} or MEDIA_STORAGE_PROVIDER not in {"local", "neon"}:
+    raise ImproperlyConfigured("Invalid email or media provider")
+OTP_TTL_MINUTES = int(os.getenv("OTP_TTL_MINUTES", "10"))
+if not 1 <= OTP_TTL_MINUTES <= 15:
+    raise ImproperlyConfigured("OTP_TTL_MINUTES must be between 1 and 15")
+BREVO_API_KEY = os.getenv("BREVO_API_KEY")
+BREVO_SENDER_EMAIL = os.getenv("BREVO_SENDER_EMAIL")
+BREVO_SENDER_NAME = os.getenv("BREVO_SENDER_NAME")
+if EMAIL_PROVIDER == "brevo":
+    for name in ("BREVO_API_KEY", "BREVO_SENDER_EMAIL", "BREVO_SENDER_NAME"):
+        configured(name)
+for name in ("AWS_ENDPOINT_URL_S3", "AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "AWS_REGION", "AWS_STORAGE_BUCKET_NAME"):
+    globals()[name] = configured(name) if MEDIA_STORAGE_PROVIDER == "neon" else os.getenv(name)
+if MEDIA_STORAGE_PROVIDER == "neon":
+    endpoint = urlsplit(AWS_ENDPOINT_URL_S3)
+    if (endpoint.scheme != "https" or not (endpoint.hostname or "").endswith(".neon.tech")
+            or endpoint.username or endpoint.query or endpoint.fragment or endpoint.path.strip("/")
+            or AWS_STORAGE_BUCKET_NAME != "algosys-media"):
+        raise ImproperlyConfigured("Invalid Neon media endpoint or bucket")
+    STORAGES = {
+        "default": {"BACKEND": "api.media.NeonStorage"},
+        "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"
+                        if PRODUCTION else "django.contrib.staticfiles.storage.StaticFilesStorage"},
+    }
+
 gmail = ConfigParser(interpolation=None)
 if not PRODUCTION:
     gmail.read(BASE_DIR / "gmail.ini", encoding="utf-8-sig")
 sender = gmail.get("gmail", "email", fallback="").strip()
 app_password = gmail.get("gmail", "app_password", fallback="").replace(" ", "")
 EMAIL_HOST = os.getenv("EMAIL_HOST", "smtp.gmail.com" if sender or app_password else "")
-EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend"
+EMAIL_BACKEND = "api.brevo.BrevoBackend" if EMAIL_PROVIDER == "brevo" else "django.core.mail.backends.smtp.EmailBackend"
 EMAIL_PORT = int(os.getenv("EMAIL_PORT", "587"))
 EMAIL_USE_SSL = os.getenv("EMAIL_USE_SSL", "0") == "1"
 EMAIL_USE_TLS = os.getenv("EMAIL_USE_TLS", "0" if EMAIL_USE_SSL else "1") == "1"

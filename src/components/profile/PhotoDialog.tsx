@@ -36,7 +36,7 @@ export function PhotoDialog({
   saved: (u: Owner) => void;
 }) {
   const avatar = kind === "avatar",
-    limit = avatar ? 5 : 10;
+    limit = avatar ? 5 : 8;
   const [file, select] = useState<File>(),
     [area, setArea] = useState<Area>(),
     [reset, key] = useState(0);

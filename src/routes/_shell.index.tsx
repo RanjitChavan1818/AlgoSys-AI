@@ -53,7 +53,7 @@ function Dashboard() {
       <div className="grid gap-4 lg:grid-cols-3">
         <QuestsCard quests={data.quests} />
         <StreakCard week={data.streakWeek} goal={data.dailyGoal} streak={data.streak} />
-        <LeaderboardPreview entries={data.leaderboard} />
+        <LeaderboardPreview user={data.user} entries={data.leaderboard} />
       </div>
       <div className="grid gap-4 lg:grid-cols-[1.6fr_1fr]">
         <ActivityChart data={data.weeklyActivity} />

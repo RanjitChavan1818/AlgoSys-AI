@@ -20,7 +20,8 @@ import { XpBar } from "@/components/game/XpBar";
 import { LearningIsland } from "@/components/game/LearningIsland";
 import { AchievementBadge } from "@/components/game/AchievementBadge";
 import { EmptyState, Panel } from "./Panel";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { usePhoto } from "@/components/profile/media";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 type D = DashboardData;
 
@@ -343,7 +344,8 @@ export function RecentAchievements({ items }: { items: D["achievements"] }) {
   );
 }
 
-export function LeaderboardPreview({ entries }: { entries: D["leaderboard"] }) {
+export function LeaderboardPreview({ entries, user }: { entries: D["leaderboard"]; user: D["user"] }) {
+  const photo = usePhoto("avatar", user.avatar);
   return (
     <Panel title="Weekly leaderboard" action={<Crown className="size-4 text-gold" />}>
       {!entries.length && <EmptyState text="No leaderboard entries yet." />}
@@ -359,6 +361,7 @@ export function LeaderboardPreview({ entries }: { entries: D["leaderboard"] }) {
               #{e.rank}
             </span>
             <Avatar className="size-7">
+              {e.isMe && <AvatarImage src={photo || user.avatarUrl || undefined} />}
               <AvatarFallback className="bg-muted text-[10px]">
                 {e.name
                   .split(" ")

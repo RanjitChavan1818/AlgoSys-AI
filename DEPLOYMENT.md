@@ -55,4 +55,18 @@ Set KNOWLEDGE_PROVIDER explicitly and restart on changes. Keep local-e5 for deve
 
 Keep AI_TUTOR_PROVIDER=gemini and use the existing server-side GEMINI_API_KEY and GEMINI_MODEL from the provider configuration. Supply LOVABLE_API_KEY from Lovable for gateway features. Optional COURSE_JUDGE_URL and PRACTICE_JUDGE_URL and their corresponding tokens come from the judge operators. QuickJS runs locally in Node.
 
-[Render Free](https://render.com/docs/free) blocks Gmail SMTP ports. Arrange HTTPS email delivery before relying on OTP flows. EMAIL_HOST, EMAIL_PORT, EMAIL_USE_TLS, EMAIL_HOST_USER, EMAIL_HOST_PASSWORD and DEFAULT_FROM_EMAIL are for SMTP-capable environments only. Private profile files remain under private-media outside WhiteNoise. Render storage is ephemeral until private persistent storage is added.
+### Transactional email
+
+Development defaults to EMAIL_PROVIDER=smtp and the existing ignored gmail.ini. Render uses EMAIL_PROVIDER=brevo with BREVO_API_KEY (transactional email scope), BREVO_SENDER_EMAIL (verified address) and BREVO_SENDER_NAME. Enter them in the backend service environment. Production reads process variables only. No Gmail fallback or inbound SMTP port is needed. OTP_TTL_MINUTES defaults to 10 and accepts 1–15. The reset grant uses the same lifetime.
+
+The bounded post-commit mail worker calls [Brevo's HTTPS endpoint](https://developers.brevo.com/reference/sendtransacemail) once with a stable submission ID per challenge. HTTP 202 from Django acknowledges a request. A 201 with a message ID from Brevo confirms acceptance only. Duplicate suppression and message IDs are cached in the worker for 30 minutes. The database enforces the cooldown and challenge lifecycle. A 429 temporarily pauses submissions in that worker. A timeout can leave delivery uncertain. Never blindly replay a POST. Check the transactional log or request a new code after cooldown. Interrupted workers can lose queued jobs.
+
+After explicit approval, run `python manage.py test_brevo` from backend once to send only to the configured sender. Check the mailbox, spam folder, actual From address and footer. [Brevo can rewrite unauthenticated domains](https://help.brevo.com/hc/en-us/articles/16045394674066-Troubleshooting-Domain-authentication). Verify DKIM and DMARC and disable provider tracking for security emails in the account settings. The app adds no tracking pixel.
+
+### Private profile images
+
+Development defaults to MEDIA_STORAGE_PROVIDER=local. Render uses MEDIA_STORAGE_PROVIDER=neon. Supply AWS_ENDPOINT_URL_S3 (HTTPS Neon endpoint without a bucket path), AWS_REGION from Neon, AWS_STORAGE_BUCKET_NAME for the existing private algosys-media bucket and its scoped AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY. No AWS account, bucket creation or ACL changes are needed. Keep these values out of Vite and logs. The [Neon S3 interface](https://neon.com/docs/storage/s3-compatibility) uses SigV4 and path addressing.
+
+PostgreSQL stores private object keys. Django authorizes each read and consumes a 60-second signed URL internally, signing again once on a 403. Public profile viewers can access only published cropped versions when the images section is enabled. Never cache these endpoints at the reverse proxy. WhiteNoise serves only static files. Changing providers does not copy existing images. Keep local and production databases paired with their own media stores.
+
+New images use profile-images or cover-images followed by the owning user ID and a random WebP filename. Replacement deletes the prior object after commit only if neither image field references it. A rollback attempts to remove the new object. After an outage, compare both fields against owned keys and recheck unreferenced objects after pending uploads finish before manual cleanup. Never remove shared or default assets.

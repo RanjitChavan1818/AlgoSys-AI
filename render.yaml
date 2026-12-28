@@ -47,3 +47,25 @@ services:
         sync: false
       - key: GEMINI_API_KEY
         sync: false
+      - key: EMAIL_PROVIDER
+        value: brevo
+      - key: OTP_TTL_MINUTES
+        value: "10"
+      - key: MEDIA_STORAGE_PROVIDER
+        value: neon
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
+      - key: BREVO_SENDER_NAME
+        sync: false
+      - key: AWS_ENDPOINT_URL_S3
+        sync: false
+      - key: AWS_ACCESS_KEY_ID
+        sync: false
+      - key: AWS_SECRET_ACCESS_KEY
+        sync: false
+      - key: AWS_REGION
+        sync: false
+      - key: AWS_STORAGE_BUCKET_NAME
+        sync: false
