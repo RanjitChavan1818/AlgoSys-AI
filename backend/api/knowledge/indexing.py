@@ -29,6 +29,9 @@ def plan(stats):
 
 
 def index(log,dry=False,rebuild=False):
+    from django.conf import settings
+    if settings.KNOWLEDGE_PROVIDER != "local-e5":
+        raise ValueError("Index publication requires local-e5")
     started=time.monotonic()
     stats=Counter()
     if dry:

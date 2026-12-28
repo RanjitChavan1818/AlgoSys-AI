@@ -1,9 +1,10 @@
+from django.conf import settings
 import statistics
 from collections import defaultdict
 from time import perf_counter
 from django.core.management.base import BaseCommand,CommandError
 from api.knowledge.benchmark import CASES
-from api.knowledge import retrieval,storage,embeddings
+from api.knowledge import retrieval,storage
 from api.learning_memory import parse
 from api.student_snapshot import INTENT
 
@@ -25,8 +26,10 @@ class Command(BaseCommand):
                 raise CommandError(str(expected-keys))
             query="" if parse(q) or INTENT.search(q) else retrieval.resolve(q,[("user",p) for p in prior])
             cases.append((lang,q,expected,query))
-        embeddings.encode(["test"],query=True)
-        for mode in ["keyword","semantic","hybrid"]:
+        provider = settings.KNOWLEDGE_PROVIDER
+        self.stdout.write(f"Provider: {provider}")
+        modes = ["keyword"] if provider == "keyword-only" else ["keyword","semantic","hybrid"]
+        for mode in modes:
             latency=[]
             scores=defaultdict(list)
             bad=[]
@@ -34,6 +37,8 @@ class Command(BaseCommand):
                 start=perf_counter()
                 diag={}
                 hits=retrieval.search(query,mode,diag)
+                if query and diag.get("mode") != mode:
+                    raise CommandError("Provider fell back during evaluation")
                 elapsed=1000*(perf_counter()-start)
                 if not expected:
                     bad.append(bool(hits))

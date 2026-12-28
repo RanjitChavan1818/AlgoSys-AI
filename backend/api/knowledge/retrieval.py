@@ -1,5 +1,7 @@
 """Hybrid retrieval over the public corpus. No LLM or user record lookups."""
+import logging
 import re
+from sys import intern
 from collections import Counter
 from functools import lru_cache
 from django.conf import settings
@@ -63,13 +65,27 @@ def terms(s):
 def fields(title,heading,body):
     head=normalize(title+" "+heading)
     full=normalize(body)
-    return head, set(head.split()), set(full.split())
+    exact = normalize(title)
+    return head, frozenset(head.split()), frozenset(map(intern, full.split())), exact, frozenset(exact.split())
 
 
 def search(text,mode="hybrid",diagnostics=None):
-    if not text or settings.KNOWLEDGE_PROVIDER!="local-e5":
+    if not text:
         return []
-    records,matrix=storage.current()
+    provider = settings.KNOWLEDGE_PROVIDER
+    if provider == "keyword-only":
+        mode = "keyword"
+    if mode != "keyword":
+        try:
+            vec = embeddings.encode([text], query=True)[0]
+        except Exception as exc:
+            if provider != "onnx-e5":
+                raise
+            logging.getLogger(__name__).warning("ONNX unavailable (%s), using keyword-only", type(exc).__name__)
+            mode = "keyword"
+    if diagnostics is not None:
+        diagnostics["mode"] = mode
+    records,matrix=storage.current(semantic=mode != "keyword")
     if not records:
         return []
     query=expanded(text)
@@ -88,7 +104,6 @@ def search(text,mode="hybrid",diagnostics=None):
     if mode!="semantic":
         weights=storage.keyword(tokens)
     if mode!="keyword":
-        vec=embeddings.encode([text],query=True)[0]
         sims=storage.cosine(matrix,vec)
     phrase=" ".join(terms(normalize(text)))
     conceptual=bool(re.search(r"\b(?:learn|explain|study|samjat|teach|how|understand|concept|complexity)\b",query))
@@ -99,6 +114,7 @@ def search(text,mode="hybrid",diagnostics=None):
     proximity={}
     floor=0.79
 
+    token_set = set(tokens)
     for i,(pk,(source,title,kind,module,difficulty,body,heading)) in enumerate(records.items()):
         if practice and kind not in ("practice","problem"):
             continue
@@ -113,14 +129,12 @@ def search(text,mode="hybrid",diagnostics=None):
         if mode!="keyword":
             semantic[pk]=float(sims[i])
         if mode!="semantic" and tokens:
-            head,head_words,body_words=fields(title,heading,body)
+            head,head_words,body_words,exact_title,title_words=fields(title,heading,body)
             matches=sum(w in head_words for w in tokens)
             hits=sum(w in body_words for w in tokens)
             coverage[pk]=len(specific & body_words)
             # Prefer explicit technical names, topic matches and primary lessons.
-            relative=normalize(source)
-            exact_title=normalize(title)
-            title_hits=len(set(tokens)&set(exact_title.split()))
+            title_hits=len(token_set & title_words)
             proximity[pk]=0
             if kind=="lesson":
                 proximity[pk]+=.012*title_hits/max(1,len(tokens))
@@ -132,7 +146,7 @@ def search(text,mode="hybrid",diagnostics=None):
                     proximity[pk]+=.022
                 if "logarithmic" in tokens and "logarithmic" in head_words:
                     proximity[pk]+=.028
-                if "complexity" in tokens and "time complexity" in relative:
+                if "complexity" in tokens and "time complexity" in normalize(source):
                     proximity[pk]+=.018
             if phrase and exact_title==phrase and (not conceptual or kind=="lesson"):
                 names[pk]=True
@@ -140,8 +154,9 @@ def search(text,mode="hybrid",diagnostics=None):
                 keyword[pk]=(matches*2+hits)/len(tokens)+min(weights.get(pk,0),1)+(
                     5 if phrase and phrase in head else 0)+(1 if kind=="lesson" else 0)+(
                     5 if visual and kind=="visualizer" else 0)+80*proximity[pk]
+    best_keyword = max(keyword.values(),default=0)
     if diagnostics is not None:
-        diagnostics.update(semantic=max(semantic.values(),default=0),keyword=max(keyword.values(),default=0))
+        diagnostics.update(semantic=max(semantic.values(),default=0),keyword=best_keyword)
     # Calibration: multilingual positives started at .798, a generic code
     # distractor scored .818. Require lexical support for ambiguous terms.
     best=max(semantic.values(),default=0)
@@ -151,7 +166,7 @@ def search(text,mode="hybrid",diagnostics=None):
         return []
     if mode!="semantic" and specific and not max(coverage.values(),default=0):
         return []
-    if mode=="hybrid" and best<.83 and max(keyword.values(),default=0)<2:
+    if mode=="hybrid" and best<.83 and best_keyword<2:
         return []
     fused=Counter()
     for pool,limit in [(semantic,settings.KNOWLEDGE_SEMANTIC),(keyword,settings.KNOWLEDGE_KEYWORD)]:
@@ -177,7 +192,7 @@ def search(text,mode="hybrid",diagnostics=None):
             continue
         if mode!="semantic" and specific and not coverage.get(pk) and pk not in names:
             continue
-        if mode!="semantic" and keyword.get(pk,0)<max(keyword.values(),default=0)*.32 and pk not in names:
+        if mode!="semantic" and keyword.get(pk,0)<best_keyword*.32 and pk not in names:
             continue
         if source in seen:
             continue

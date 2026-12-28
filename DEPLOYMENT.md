@@ -1,6 +1,6 @@
 # AlgoSys hosting runbook
 
-Configuration only. Do not activate the blueprint until AI memory usage is reduced and measured. The current Linux torch install and E5 model may exceed free resources. No model snapshot ships with Git. Keep the existing index and plan model provisioning separately.
+Configuration only. Render Free uses `KNOWLEDGE_PROVIDER=keyword-only` and `requirements-base.txt`. The existing PostgreSQL public curriculum and verified citations remain active. No weights or ML packages are needed. Keep automatic deployment off. Before rollout validate the full Gunicorn process tree under a 512 MB Linux limit, including simultaneous streaming and judge activity. The Windows [measurements and optional ONNX setup](backend/KNOWLEDGE.md) support this choice but cannot certify Render capacity.
 
 ## Local development
 
@@ -20,7 +20,7 @@ See [Vercel guidance](https://vercel.com/docs/frameworks/full-stack/tanstack-sta
 
 Use render.yaml with backend as root. Importing a blueprint can start a deployment. Auto-deploy is disabled for subsequent pushes. The [native Python runtime](https://render.com/docs/native-runtimes) includes Node. Check the logged version and QuickJS installation.
 
-Build with `pip install -r requirements.txt && node --version && npm ci --prefix judge && python manage.py collectstatic --noinput`.
+Build with `pip install -r requirements-base.txt && node --version && npm ci --prefix judge && python manage.py collectstatic --noinput`.
 
 Start with `gunicorn -c gunicorn.conf.py config.wsgi:application`. Render supplies PORT. One threaded WSGI worker shares model memory. Preserve streaming responses without proxy buffering and verify incremental delivery after hosting. Probe GET /api/health/ for liveness only.
 
@@ -33,6 +33,10 @@ Only trust a proxy that overwrites X-Forwarded-Proto and prevents direct access.
 Use Neon's pooled PostgreSQL URL with sslmode=require or verify-full for runtime DATABASE_URL. Django closes connections after each request and disables server-side cursors and automatic prepared statements. Never store production URLs in development dotenv files.
 
 For a future approved migration, back up the target and open a separate temporary local shell at the reviewed commit with the production environment injected securely. From backend select the direct unpooled Neon URL as DATABASE_URL for that shell only. Verify the host, database and role against Neon. Review `python manage.py migrate --plan` before running `python manage.py migrate` once. Close the shell and retain pooled runtime settings. No paid shell, automatic migration, seeding or embedding jobs are required.
+
+## Retrieval configuration
+
+Set KNOWLEDGE_PROVIDER explicitly and restart on changes. Keep local-e5 for development. The optional onnx-e5 profile exceeded the memory target and is excluded from this blueprint. Production needs the published public KnowledgeDocument, KnowledgeChunk and completed KnowledgeIndexRun records plus their linked public curriculum. Verify with `python manage.py knowledge_stats` and `python manage.py evaluate_knowledge` before accepting traffic. Schema migration alone leaves a fresh database without that corpus. Plan a separate reviewed public-only import. Never copy student records or run index generation at startup.
 
 ## Integrations and limits
 

@@ -17,7 +17,7 @@ def references(question,history,room,cost):
             return []
         hits=retrieval.search(query)
         rows={c.pk:c for c in KnowledgeChunk.objects.filter(pk__in=[h[0] for h in hits],active=True)
-              .select_related("document__lesson__chapter")}
+              .defer("embedding", "search").select_related("document__lesson__chapter")}
         for pk,source,body in hits:
             chunk=rows.get(pk)
             if not chunk or chunk.text!=body or chunk.document.source!=source or not valid(chunk.document):

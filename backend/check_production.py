@@ -38,7 +38,7 @@ response = client.get("/api/health/", HTTP_ORIGIN=origin)
 assert response.json() == {"status": "ok", "service": "AlgoSys API"}
 assert response["Access-Control-Allow-Origin"] == origin
 assert "Access-Control-Allow-Origin" not in client.get("/api/health/", HTTP_ORIGIN="https://bad.invalid")
-assert "sentence_transformers" not in sys.modules
+assert not {"torch", "sentence_transformers", "onnxruntime"}.intersection(sys.modules)
 assert client.get(static("admin/css/base.css")).status_code == 200
 assert client.get("/private-media/example.jpg").status_code == 404
 print("Production smoke checks passed")

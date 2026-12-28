@@ -172,7 +172,9 @@ AI_CONTEXT_TOKENS = int(os.getenv("AI_CONTEXT_TOKENS", "16384"))
 AI_INPUT_TOKENS = int(os.getenv("AI_INPUT_TOKENS", "8192"))
 AI_OUTPUT_TOKENS = int(os.getenv("AI_OUTPUT_TOKENS", "8192"))
 
-KNOWLEDGE_PROVIDER = os.getenv("KNOWLEDGE_PROVIDER","local-e5")
+KNOWLEDGE_PROVIDER = os.getenv("KNOWLEDGE_PROVIDER", "keyword-only" if PRODUCTION else "local-e5")
+if KNOWLEDGE_PROVIDER not in {"local-e5", "onnx-e5", "keyword-only"}:
+    raise ImproperlyConfigured("Invalid KNOWLEDGE_PROVIDER")
 KNOWLEDGE_SEMANTIC = int(os.getenv("KNOWLEDGE_SEMANTIC","10"))
 KNOWLEDGE_KEYWORD = int(os.getenv("KNOWLEDGE_KEYWORD","10"))
 KNOWLEDGE_RESULTS = int(os.getenv("KNOWLEDGE_RESULTS","5"))

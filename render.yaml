@@ -5,7 +5,7 @@ services:
     plan: free
     autoDeployTrigger: off
     rootDir: backend
-    buildCommand: pip install -r requirements.txt && node --version && npm ci --prefix judge && python manage.py collectstatic --noinput
+    buildCommand: pip install -r requirements-base.txt && node --version && npm ci --prefix judge && python manage.py collectstatic --noinput
     startCommand: gunicorn -c gunicorn.conf.py config.wsgi:application
     healthCheckPath: /api/health/
     envVars:
@@ -23,6 +23,8 @@ services:
         value: "1"
       - key: DJANGO_HSTS_PRELOAD
         value: "1"
+      - key: KNOWLEDGE_PROVIDER
+        value: keyword-only
       - key: AI_TUTOR_PROVIDER
         value: gemini
       - key: GEMINI_MODEL

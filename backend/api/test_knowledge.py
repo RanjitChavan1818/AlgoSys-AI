@@ -141,3 +141,29 @@ class KnowledgeTests(APITransactionTestCase):
             for q in ("Hello","How are you?","Thank you","How many coding problems have I solved?"):
                 context(self.chat.messages.create(role="user",content=q),{})
             search.assert_not_called()
+
+    def test_keyword_and_onnx_fallback_use_public_index_without_vectors(self):
+        self.index()
+        with override_settings(KNOWLEDGE_PROVIDER="keyword-only"), patch.object(embeddings, "encode") as encode:
+            hits = retrieval.search("Explain Binary Search")
+            self.assertEqual(hits[0][1], self.doc.source)
+            self.assertIsNone(storage.current()[1])
+            encode.assert_not_called()
+            with self.assertRaises(ValueError):
+                indexing.index(print)
+        with override_settings(KNOWLEDGE_PROVIDER="onnx-e5"), patch.object(
+            embeddings, "_session", side_effect=FileNotFoundError("private path")
+        ), self.assertLogs(retrieval.__name__, level="WARNING") as logs:
+            self.assertEqual(retrieval.search("Explain Binary Search"), hits)
+            self.assertNotIn("private path", str(logs.output))
+
+    def test_snapshot_refreshes_after_publish(self):
+        self.index()
+        old, matrix = storage.current(True)
+        self.assertEqual(matrix.dtype, np.float32)
+        self.assertFalse(matrix.flags.writeable)
+        self.doc.add("algorithm", "Halve", "Compare the midpoint first.")
+        self.index()
+        new, matrix = storage.current(True)
+        self.assertGreater(len(new), len(old))
+        self.assertEqual(matrix.shape, (len(new), 384))

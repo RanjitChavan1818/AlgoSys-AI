@@ -11,3 +11,5 @@ __pycache__/
 
 /private-media/
 /staticfiles/
+*.onnx
+/e5-cache/
