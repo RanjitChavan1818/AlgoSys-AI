@@ -16,18 +16,19 @@ ENV = os.getenv("DJANGO_ENV", "development")
 if ENV not in {"development", "production"}:
     raise ImproperlyConfigured("Set DJANGO_ENV to development or production")
 PRODUCTION = ENV == "production"
+CODE_EXECUTION_ENABLED = os.getenv("CODE_EXECUTION_ENABLED", "0" if PRODUCTION else "1").strip() == "1"
 DEBUG = not PRODUCTION and os.getenv("DJANGO_DEBUG", "0").lower() in {"1", "true"}
 
 
 def configured(name, default=None):
-    value = os.getenv(name, None if PRODUCTION else default)
+    value = os.getenv(name, "").strip() or default
     if not value or not value.strip():
         raise ImproperlyConfigured(f"Missing {name}")
     return value.strip()
 
 
 def origins(name):
-    values = [v.strip().rstrip("/") for v in os.getenv(name, WEB_URL).split(",")]
+    values = [v.strip().rstrip("/") for v in configured(name, WEB_URL).split(",")]
     for value in values:
         url = urlsplit(value)
         if (not url.hostname or "*" in value or url.username is not None
@@ -48,15 +49,23 @@ if not SECRET_KEY:
         keyfile.write_text(secrets.token_urlsafe(64))
     SECRET_KEY = keyfile.read_text().strip()
 
-WEB_URL = configured("WEB_URL", "http://localhost:8080").rstrip("/")
-API_URL = configured("API_URL", "http://127.0.0.1:8000/api").rstrip("/")
-ALLOWED_HOSTS = [h.strip() for h in configured("ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")]
+if PRODUCTION:
+    render_origin = os.getenv("RENDER_EXTERNAL_URL", "").strip().rstrip("/")
+    API_URL = configured("API_URL", render_origin + "/api" if render_origin else None).rstrip("/")
+    WEB_URL = configured("WEB_URL", API_URL.removesuffix("/api")).rstrip("/")
+    hosts = configured("ALLOWED_HOSTS", os.getenv("RENDER_EXTERNAL_HOSTNAME", "").strip())
+else:
+    API_URL = configured("API_URL", "http://127.0.0.1:8000/api").rstrip("/")
+    WEB_URL = configured("WEB_URL", "http://localhost:8080").rstrip("/")
+    hosts = configured("ALLOWED_HOSTS", "localhost,127.0.0.1")
+ALLOWED_HOSTS = [h.strip() for h in hosts.split(",")]
 if any(not h or "*" in h or h.startswith(".") for h in ALLOWED_HOSTS):
     raise ImproperlyConfigured("Specify exact ALLOWED_HOSTS")
 CORS_ALLOWED_ORIGINS = origins("CORS_ALLOWED_ORIGINS")
 CSRF_TRUSTED_ORIGINS = origins("CSRF_TRUSTED_ORIGINS")
 if PRODUCTION and (WEB_URL not in CORS_ALLOWED_ORIGINS or not API_URL.startswith("https://")
-                   or urlsplit(API_URL).hostname not in ALLOWED_HOSTS or urlsplit(API_URL).path != "/api"):
+                   or urlsplit(API_URL).hostname not in ALLOWED_HOSTS or urlsplit(API_URL).path != "/api"
+                   or urlsplit(API_URL).username is not None or urlsplit(API_URL).query or urlsplit(API_URL).fragment):
     raise ImproperlyConfigured("Check WEB_URL, API_URL and allowed hosts/origins")
 ROOT_URLCONF = "config.urls"
 INSTALLED_APPS = [

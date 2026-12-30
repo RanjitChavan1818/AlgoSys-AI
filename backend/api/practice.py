@@ -2,6 +2,7 @@
 import json
 import math
 import re
+from django.conf import settings
 from django.db import transaction
 from rest_framework import serializers
 from rest_framework.decorators import api_view
@@ -147,6 +148,8 @@ def receipt(user,key,request_id,language,code):
 
 @api_view(["POST"])
 def judge(request,key,submit):
+    if not settings.CODE_EXECUTION_ENABLED:
+        return Response({"detail": "Code execution is disabled on this server."}, status=403)
     from .views import item
     problem=item("problems",key)
     form=Program(data=request.data)

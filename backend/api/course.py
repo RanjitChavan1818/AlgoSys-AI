@@ -3,6 +3,7 @@ import os
 from collections import defaultdict
 from urllib.request import Request, urlopen
 
+from django.conf import settings
 from django.db import transaction
 from django.shortcuts import get_object_or_404
 from django.utils import timezone
@@ -123,6 +124,8 @@ class Program(serializers.Serializer):
 
 
 def execute(user, lesson, data, final=False):
+    if not settings.CODE_EXECUTION_ENABLED:
+        return Response({"detail": "Code execution is disabled on this server."}, status=403)
     url = os.getenv("COURSE_JUDGE_URL")
     form = Program(data=data)
     form.is_valid(raise_exception=True)
@@ -183,7 +186,7 @@ def execute(user, lesson, data, final=False):
 
 @api_view(["GET"])
 def overview(request,module=MODULE):
-    return Response(dict(chapters=outline(request.user,module), runner=bool(os.getenv("COURSE_JUDGE_URL"))))
+    return Response(dict(chapters=outline(request.user,module), runner=settings.CODE_EXECUTION_ENABLED and bool(os.getenv("COURSE_JUDGE_URL"))))
 
 
 @api_view(["GET","POST"])
